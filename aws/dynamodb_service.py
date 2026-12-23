@@ -53,7 +53,9 @@ def save_analysis_record(record):
         record_id = str(record.get("record_id") or uuid.uuid4())
         item = {
             "record_id": record_id,
+            "record_type": "analysis",
             "timestamp": record.get("timestamp") or local_timestamp(),
+            "source_name": str(record.get("source_name") or ""),
             "risk_level": normalise_risk_level(record),
             "risk_score": safe_score(record.get("risk_score")),
             "prediction_summary": record.get("prediction_summary"),

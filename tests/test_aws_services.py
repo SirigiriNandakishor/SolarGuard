@@ -45,6 +45,8 @@ class AWSModeTests(unittest.TestCase):
     def setUp(self):
         env = patch.dict(os.environ, {
             "SOLARGUARD_MODE": "aws",
+            "SOLARGUARD_S3_BUCKET": "solarguard-test-bucket",
+            "SOLARGUARD_DYNAMODB_TABLE": "SolarGuardTestRecords",
             "SOLARGUARD_SNS_TOPIC_ARN": "arn:aws:sns:ap-south-1:000000000000:test",
         }, clear=True)
         env.start()
@@ -69,7 +71,10 @@ class AWSModeTests(unittest.TestCase):
         self.assertTrue(result["key"].startswith("datasets/"))
         args, kwargs = self.client.upload_file.call_args
         self.assertEqual(args[2], result["key"])
-        self.assertEqual(kwargs, {})
+        self.assertEqual(kwargs["ExtraArgs"], {
+            "ServerSideEncryption": "AES256",
+            "ContentType": "text/csv",
+        })
 
     def test_s3_download(self):
         target = self.folder / "out.csv"
@@ -88,6 +93,33 @@ class AWSModeTests(unittest.TestCase):
                            "LastModified": datetime.now(timezone.utc)}]}, {}]
         result = s3.list_datasets()
         self.assertEqual([d["key"] for d in result["datasets"]], ["datasets/a.csv"])
+
+    def test_s3_active_dataset_pointer(self):
+        body = MagicMock()
+        body.read.return_value = b'{"key":"datasets/readings.csv"}'
+        self.client.get_object.return_value = {"Body": body}
+        self.assertEqual(s3.get_active_dataset_key()["key"], "datasets/readings.csv")
+
+        updated = s3.set_active_dataset_key("datasets/readings.csv")
+        self.assertTrue(updated["success"])
+        self.assertEqual(
+            self.client.put_object.call_args.kwargs["Key"],
+            s3.ACTIVE_DATASET_KEY,
+        )
+        cleared = s3.set_active_dataset_key(None)
+        self.assertTrue(cleared["success"])
+        self.assertEqual(
+            self.client.put_object.call_args.kwargs["Body"],
+            b'{"key": null}',
+        )
+
+    def test_s3_missing_active_pointer_is_demo_state(self):
+        error = FakeAWSError()
+        error.response["Error"]["Code"] = "NoSuchKey"
+        self.client.get_object.side_effect = error
+        result = s3.get_active_dataset_key()
+        self.assertTrue(result["success"])
+        self.assertIsNone(result["key"])
 
     def test_save_serialises_values(self):
         result = db.save_analysis_record({

@@ -1,0 +1,13 @@
+<div class="mx-gutter-sm mb-gutter-sm rounded bg-sidebar-surface p-gutter-sm">
+  {% if authenticated %}
+    <p class="font-body text-label-sm text-sidebar-text">Signed in as {{ session.username }}</p>
+    <form method="post" action="{{ url_for('logout') }}" class="mt-1">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="font-body text-label-sm text-solar-yellow hover:underline">Log out</button>
+    </form>
+  {% elif auth_configured %}
+    <a href="{{ url_for('login') }}" class="font-body text-label-sm text-solar-yellow hover:underline">Log in to manage data</a>
+  {% else %}
+    <p class="font-body text-label-sm text-sidebar-muted">Configure the shared account to enable local data changes.</p>
+  {% endif %}
+</div>

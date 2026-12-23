@@ -7,7 +7,10 @@ import uuid
 from datetime import date, datetime
 from pathlib import Path
 
+import aws
+from aws import s3_service
 from backend.data_processor import process_dataset
+from werkzeug.utils import secure_filename
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEMO_DATASET_PATH = PROJECT_ROOT / "data" / "sample_data.csv"
@@ -30,6 +33,50 @@ class TaskValidationError(ValueError):
 
 def active_dataset() -> tuple[Path, str, bool]:
     """Return (path, display name, is_demo) for the current local dataset."""
+    if aws.get_config()["mode"] == "aws":
+        pointer = s3_service.get_active_dataset_key()
+        if not pointer["success"]:
+            raise RuntimeError(pointer["error"])
+        key = pointer["key"]
+        if not key:
+            return DEMO_DATASET_PATH, DEMO_DATASET_PATH.name, True
+
+        metadata = {}
+        if UPLOAD_METADATA_PATH.is_file():
+            metadata = json.loads(
+                UPLOAD_METADATA_PATH.read_text(encoding="utf-8")
+            )
+        if metadata.get("s3_key") == key and UPLOAD_PATH.is_file():
+            return UPLOAD_PATH, metadata.get("source_name", _source_from_key(key)), False
+
+        UPLOAD_PATH.parent.mkdir(parents=True, exist_ok=True)
+        temporary_path = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                    mode="wb", suffix=".csv", dir=UPLOAD_PATH.parent,
+                    delete=False) as temporary:
+                temporary_path = Path(temporary.name)
+            temporary_path.unlink()
+            downloaded = s3_service.download_dataset(key, temporary_path)
+            if not downloaded["success"]:
+                raise RuntimeError(downloaded["error"])
+            validation = process_dataset(temporary_path)
+            if not validation["is_valid"]:
+                raise RuntimeError(
+                    "The selected S3 dataset did not pass CSV validation."
+                )
+            os.replace(temporary_path, UPLOAD_PATH)
+            temporary_path = None
+            source_name = _source_from_key(key)
+            _write_json_atomically(
+                UPLOAD_METADATA_PATH,
+                {"source_name": source_name, "s3_key": key},
+            )
+            return UPLOAD_PATH, source_name, False
+        finally:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
+
     if UPLOAD_PATH.is_file():
         name = "Uploaded CSV"
         if UPLOAD_METADATA_PATH.is_file():
@@ -41,7 +88,8 @@ def active_dataset() -> tuple[Path, str, bool]:
 
 def save_uploaded_dataset(upload, source_name: str) -> dict:
     """Validate and atomically replace the active local CSV dataset."""
-    if not source_name or Path(source_name).suffix.lower() != ".csv":
+    safe_name = secure_filename(source_name or "")
+    if not safe_name or Path(safe_name).suffix.lower() != ".csv":
         raise ValueError("Please choose a CSV file.")
 
     UPLOAD_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -58,11 +106,24 @@ def save_uploaded_dataset(upload, source_name: str) -> dict:
             details = " ".join(validation["errors"])
             raise ValueError(details or "The CSV did not pass validation.")
 
+        s3_key = None
+        if aws.get_config()["mode"] == "aws":
+            uploaded = s3_service.upload_dataset(temporary_path, safe_name)
+            if not uploaded["success"]:
+                raise RuntimeError(uploaded["error"])
+            s3_key = uploaded["key"]
+            selected = s3_service.set_active_dataset_key(s3_key)
+            if not selected["success"]:
+                raise RuntimeError(selected["error"])
+
         os.replace(temporary_path, UPLOAD_PATH)
         temporary_path = None
         _write_json_atomically(
-            UPLOAD_METADATA_PATH, {"source_name": Path(source_name).name}
+            UPLOAD_METADATA_PATH,
+            {"source_name": safe_name, **({"s3_key": s3_key} if s3_key else {})},
         )
+        validation["storage_backend"] = "s3" if s3_key else "local"
+        validation["s3_key"] = s3_key
         return validation
     finally:
         if temporary_path is not None:
@@ -71,8 +132,19 @@ def save_uploaded_dataset(upload, source_name: str) -> dict:
 
 def reset_active_dataset() -> None:
     """Remove the uploaded dataset so the built-in sample is active again."""
+    if aws.get_config()["mode"] == "aws":
+        selected = s3_service.set_active_dataset_key(None)
+        if not selected["success"]:
+            raise RuntimeError(selected["error"])
     UPLOAD_PATH.unlink(missing_ok=True)
     UPLOAD_METADATA_PATH.unlink(missing_ok=True)
+
+
+def _source_from_key(key: str) -> str:
+    """Extract the sanitized original CSV filename from an S3 dataset key."""
+    filename = key.removeprefix(s3_service.PREFIX)
+    parts = filename.split("_", 2)
+    return parts[2] if len(parts) == 3 else filename
 
 
 def load_settings() -> dict:

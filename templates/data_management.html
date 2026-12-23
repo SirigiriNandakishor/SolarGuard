@@ -139,6 +139,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
   </style>
+  <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -200,6 +201,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="body-md">Settings</span>
           </a>
         </nav>
+        {% include "_auth_nav.html" %}
       </div>
 
       <!-- Demo Environment Notice in Sidebar Footer -->
@@ -727,6 +729,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         try {
           const response = await fetch('{{ url_for("upload_dataset") }}', {
             method: 'POST',
+            headers: { 'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content },
             body: formData
           });
           const result = await response.json();
@@ -775,7 +778,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         resetDataBtn.addEventListener('click', async () => {
           resetDataBtn.disabled = true;
           try {
-            const response = await fetch('{{ url_for("reset_dataset") }}', { method: 'POST' });
+            const response = await fetch('{{ url_for("reset_dataset") }}', {
+              method: 'POST',
+              headers: { 'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content }
+            });
             const result = await response.json();
             if (!response.ok) throw new Error(result.error || 'Could not restore the demo CSV.');
             window.location.reload();
