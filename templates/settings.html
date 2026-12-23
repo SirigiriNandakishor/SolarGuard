@@ -1,0 +1,721 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarGuard — Settings &amp; Configuration (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-bg': '#0F1E36',
+        'sidebar-surface': '#1B2E4B',
+        'sidebar-text': '#F8FAFC',
+        'sidebar-muted': '#94A3B8',
+        'solar-yellow': '#F59E0B',
+        'solar-yellow-soft': '#FEF3C7',
+        'on-solar-yellow-soft': '#78350F',
+        'emerald-accent': '#10B981',
+        'emerald-soft': '#D1FAE5',
+        'on-emerald-soft': '#065F46',
+        'risk-low': '#047857',
+        'risk-low-bg': '#ECFDF5',
+        'risk-medium': '#92400E',
+        'risk-medium-bg': '#FFFBEB',
+        'risk-high': '#B91C1C',
+        'risk-high-bg': '#FEF2F2',
+        'light-primary': '#0F1E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2E8F0',
+        'light-on-primary-container': '#0F1E36',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#065F46',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F4F6F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EFF3F8',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F1E36',
+        'light-inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-enter {
+      animation: fadeSlideUp 320ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-enter {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Dark Navy Sidebar (Shared Shell) -->
+    <aside class="hidden md:flex w-[248px] shrink-0 bg-sidebar-bg text-sidebar-text min-h-[1024px] flex-col justify-between border-r border-sidebar-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- SolarGuard Logo & Branding -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-9 h-9 rounded bg-sidebar-surface flex items-center justify-center shrink-0 border border-light-outline">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" class="fill-solar-yellow"></circle>
+              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" class="stroke-solar-yellow" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M12 17.5c3.04 0 5.5-2.46 5.5-5.5" class="stroke-emerald-accent" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-sidebar-text" data-design-text-token="headline-md">SolarGuard</span>
+            <span class="font-body text-label-sm text-sidebar-muted" data-design-text-token="label-sm">Predictive Ops</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation (All 8 Pages) -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="{{ url_for('dashboard') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">Overview</span>
+          </a>
+          <a href="{{ url_for('performance') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="body-md">Performance Monitoring</span>
+          </a>
+          <a href="{{ url_for('predictions') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="body-md">Predictions</span>
+          </a>
+          <a href="{{ url_for('risk_analysis') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">troubleshoot</span>
+            <span data-design-text-token="body-md">Diagnostics</span>
+          </a>
+          <a href="{{ url_for('recommendations') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">build_circle</span>
+            <span data-design-text-token="body-md">Recommendations</span>
+          </a>
+          <a href="{{ url_for('alerts') }}" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="body-md">Alert History</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded-full bg-solar-yellow text-light-primary font-body text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+          <a href="{{ url_for('data_management') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">database</span>
+            <span data-design-text-token="body-md">Data Management</span>
+          </a>
+          <a href="#sec-general" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded bg-sidebar-surface text-sidebar-text font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-solar-yellow text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Demo Environment Notice in Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-surface">
+        <div class="rounded bg-sidebar-surface p-gutter-sm flex flex-col gap-1">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-solar-yellow text-[16px]" aria-hidden="true">science</span>
+            <span class="font-body text-label-sm text-sidebar-text uppercase" data-design-text-token="label-sm">DEMO ENVIRONMENT</span>
+          </div>
+          <p class="font-body text-body-sm text-sidebar-muted" data-design-text-token="body-sm">
+            Simulated CSV dataset active. No live hardware sensors connected.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header (Shared Shell) -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md sticky top-0 z-20">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex flex-col">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Settings &amp; Configuration</h1>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">
+                  <span data-design-text-token="label-sm">Demo Configuration</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Configure SolarGuard application preferences, monitoring parameters, prediction behaviour and notification settings.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <label for="st-plant-selector" class="font-body text-label-sm text-light-on-surface-variant sr-only">Select Solar Plant</label>
+              <select id="st-plant-selector" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg py-1.5 pl-3 pr-8 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="mojave">Mojave Ridge Array — Plant A (Demo)</option>
+                <option value="sonora">Sonora Valley Site — Plant B (Demo)</option>
+                <option value="atacama">Atacama North — Plant C (Demo)</option>
+              </select>
+            </div>
+
+            <div class="relative">
+              <button id="st-notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open 3 unread notifications" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              </button>
+              <span aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-solar-yellow text-light-primary font-body text-label-sm tabular-nums">3</span>
+              <div id="st-notif-popover" hidden class="absolute right-0 mt-2 w-80 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-md z-30 flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Demo Alerts</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">DEMO DATA</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Demo configuration active. Changes are stored in browser memory only.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+              <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg" aria-hidden="true">ER</div>
+              <div class="flex flex-col">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Elena Rostova</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Plant Ops Lead</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-section">
+        {% include "_analysis_summary.html" %}
+
+        <!-- Section Quick Navigation -->
+        <nav aria-label="Settings Sections" class="flex flex-wrap items-center gap-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shadow-sm">
+          <a href="#sec-general" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-body text-label-sm">General</a>
+          <a href="#sec-monitoring" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-sm">Solar Monitoring</a>
+          <a href="#sec-prediction" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-sm">Prediction</a>
+          <a href="#sec-risk" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-sm">Risk Thresholds</a>
+          <a href="#sec-email" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-sm">Email &amp; SNS</a>
+          <a href="#sec-storage" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-sm">Data Storage</a>
+          <a href="#sec-system" class="px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-body text-label-sm">System Info</a>
+        </nav>
+
+        <!-- Action Feedback Banner (hidden until Save/Reset/Cancel) -->
+        <div id="st-feedback-banner" hidden role="status" class="rounded-md border border-light-outline-variant bg-risk-low-bg text-risk-low px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+          <span id="st-feedback-text" class="font-body text-body-sm font-semibold"></span>
+          <button id="st-feedback-close" type="button" class="text-label-sm underline">Dismiss</button>
+        </div>
+
+        <!-- 1. GENERAL APPLICATION SETTINGS -->
+        <section id="sec-general" aria-labelledby="gen-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 id="gen-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">General Application Settings</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Core workspace identity, localization, and display preferences</p>
+            </div>
+            <button type="button" class="sec-toggle px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-sm" aria-expanded="true">Collapse</button>
+          </div>
+
+          <div class="sec-body grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <label for="cfg-app-name" class="font-body text-label-lg text-light-on-surface">Application Name</label>
+              <input id="cfg-app-name" type="text" value="SolarGuard" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cfg-app-ver" class="font-body text-label-lg text-light-on-surface">Application Version</label>
+              <input id="cfg-app-ver" type="text" value="1.0.0" readonly class="rounded border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm px-3 py-2">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cfg-tz" class="font-body text-label-lg text-light-on-surface">Time Zone</label>
+              <select id="cfg-tz" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+                <option value="UTC">UTC (Coordinated Universal Time)</option>
+                <option value="IST" selected>Asia/Kolkata (IST, UTC+05:30)</option>
+                <option value="PST">America/Los_Angeles (PST, UTC-08:00)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cfg-datefmt" class="font-body text-label-lg text-light-on-surface">Date Format</label>
+              <select id="cfg-datefmt" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+                <option value="MMM DD, YYYY" selected>MMM DD, YYYY (Dec 21, 2026)</option>
+                <option value="YYYY-MM-DD">YYYY-MM-DD (2026-12-21)</option>
+                <option value="DD/MM/YYYY">DD/MM/YYYY (21/12/2026)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cfg-refresh" class="font-body text-label-lg text-light-on-surface">Dashboard Refresh Preference</label>
+              <select id="cfg-refresh" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+                <option value="manual" selected>Manual / On CSV Upload (Demo)</option>
+                <option value="15m">Every 15 Minutes (Planned)</option>
+                <option value="1h">Hourly Summary (Planned)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cfg-theme" class="font-body text-label-lg text-light-on-surface">Theme Preference</label>
+              <select id="cfg-theme" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+                <option value="solarguard-light" selected>SolarGuard Light + Navy Sidebar</option>
+                <option value="high-contrast">High Contrast Light (Planned)</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SOLAR MONITORING CONFIGURATION -->
+        <section id="sec-monitoring" aria-labelledby="mon-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 id="mon-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Solar Monitoring Configuration</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Demonstration configuration values until actual plant specifications are supplied</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">Demo Thresholds</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <label for="cfg-plant" class="font-body text-label-lg text-light-on-surface">Solar Plant Name</label>
+              <input id="cfg-plant" type="text" value="Mojave Ridge Array — Plant A (Demo)" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Display identifier for the active demo plant.</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cfg-cap" class="font-body text-label-lg text-light-on-surface">Installed Capacity (kW)</label>
+              <input id="cfg-cap" type="number" value="250" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm px-3 py-2 tabular-nums">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Nominal DC capacity used for expected yield baseline.</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cfg-temp" class="font-body text-label-lg text-light-on-surface">Temperature Warning Threshold (°C)</label>
+              <input id="cfg-temp" type="number" step="0.5" value="45.0" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm px-3 py-2 tabular-nums">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Flags elevated module or inverter thermal readings.</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cfg-volt" class="font-body text-label-lg text-light-on-surface">Voltage Monitoring Threshold (V)</label>
+              <input id="cfg-volt" type="number" value="580" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm px-3 py-2 tabular-nums">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Minimum expected DC string bus voltage during peak sun.</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cfg-curr" class="font-body text-label-lg text-light-on-surface">Current Monitoring Threshold (A)</label>
+              <input id="cfg-curr" type="number" step="0.5" value="15.0" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm px-3 py-2 tabular-nums">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Baseline string current floor for drift detection.</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cfg-dev" class="font-body text-label-lg text-light-on-surface">Performance Deviation Threshold (%)</label>
+              <input id="cfg-dev" type="number" step="0.5" value="-5.0" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm px-3 py-2 tabular-nums">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Rolling output drop percentage that triggers review.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PREDICTION & RISK CONFIGURATION (2 Columns) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+
+          <!-- Prediction Configuration -->
+          <section id="sec-prediction" aria-labelledby="pred-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div>
+              <h2 id="pred-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Prediction Configuration</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Controls how illustrative forecast windows and sensitivity bands are evaluated</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <label for="cfg-horizon" class="font-body text-label-lg text-light-on-surface">Prediction Horizon</label>
+                <select id="cfg-horizon" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+                  <option value="7">7 Days</option>
+                  <option value="14" selected>14 Days</option>
+                  <option value="30">30 Days</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="cfg-sens" class="font-body text-label-lg text-light-on-surface">Risk Sensitivity</label>
+                <select id="cfg-sens" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="cfg-hist" class="font-body text-label-lg text-light-on-surface">Historical Analysis Period</label>
+                <select id="cfg-hist" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+                  <option value="30" selected>Last 30 Days (Demo)</option>
+                  <option value="60">Last 60 Days</option>
+                  <option value="90">Last 90 Days</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="cfg-pred-notif" class="font-body text-label-lg text-light-on-surface">Prediction Notification</label>
+                <select id="cfg-pred-notif" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+                  <option value="high-only" selected>High Risk Forecast Only</option>
+                  <option value="all">All Risk Shifts</option>
+                  <option value="off">Disabled</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="rounded bg-light-surface-container-low p-gutter-sm font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Shorter horizons (7 days) emphasize recent CSV drift, whereas 30-day windows smooth short-term weather noise. Forecasts are illustrative only.
+            </p>
+          </section>
+
+          <!-- Risk Configuration -->
+          <section id="sec-risk" aria-labelledby="risk-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div>
+              <h2 id="risk-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Risk Thresholds</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Configurable demonstration thresholds, not universally validated engineering standards</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded border border-light-outline-variant bg-risk-low-bg p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-risk-low font-body text-label-sm">Low Risk</span>
+                  <span class="font-body text-body-sm text-light-on-surface">Deviation within</span>
+                </div>
+                <input aria-label="Low risk threshold percentage" type="text" value="0% to -3.0%" class="w-32 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm px-2 py-1 text-right">
+              </div>
+
+              <div class="rounded border border-light-outline-variant bg-risk-medium-bg p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-risk-medium font-body text-label-sm">Medium Risk</span>
+                  <span class="font-body text-body-sm text-light-on-surface">Deviation between</span>
+                </div>
+                <input aria-label="Medium risk threshold percentage" type="text" value="-3.1% to -7.5%" class="w-32 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm px-2 py-1 text-right">
+              </div>
+
+              <div class="rounded border border-light-outline-variant bg-risk-high-bg p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-risk-high font-body text-label-sm">High Risk</span>
+                  <span class="font-body text-body-sm text-light-on-surface">Deviation beyond</span>
+                </div>
+                <input aria-label="High risk threshold percentage" type="text" value="&lt; -7.5%" class="w-32 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm px-2 py-1 text-right">
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 4. EMAIL NOTIFICATION & DATA STORAGE CONFIGURATION -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+
+          <!-- Email Notification Configuration (AWS SNS) -->
+          <section id="sec-email" aria-labelledby="email-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 id="email-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Email Notification Configuration</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Intended notification service: AWS SNS</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-risk-low-bg text-risk-low font-body text-label-sm">Configured</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="flex items-center justify-between rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 cursor-pointer">
+                <span class="font-body text-label-lg text-light-on-surface">Email Notifications Enabled</span>
+                <input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+              </label>
+
+              <div class="flex flex-col gap-1">
+                <label for="cfg-email" class="font-body text-label-lg text-light-on-surface">Notification Email Address</label>
+                <input id="cfg-email" type="email" value="ops-demo@solarguard.example" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm px-3 py-2">
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <label class="flex items-center gap-2 rounded border border-light-outline-variant p-2 text-body-sm cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-light-outline text-light-primary">
+                  <span>High Priority</span>
+                </label>
+                <label class="flex items-center gap-2 rounded border border-light-outline-variant p-2 text-body-sm cursor-pointer">
+                  <input type="checkbox" checked class="rounded border-light-outline text-light-primary">
+                  <span>Medium Priority</span>
+                </label>
+                <label class="flex items-center gap-2 rounded border border-light-outline-variant p-2 text-body-sm cursor-pointer">
+                  <input type="checkbox" class="rounded border-light-outline text-light-primary">
+                  <span>Low Priority</span>
+                </label>
+              </div>
+            </div>
+
+            <dl class="grid grid-cols-3 gap-2 rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-sm font-body text-label-sm">
+              <div><dt class="text-light-on-surface-variant">SNS Topic</dt><dd class="font-mono text-mono-sm text-light-on-surface">SolarGuardAlerts</dd></div>
+              <div><dt class="text-light-on-surface-variant">AWS Region</dt><dd class="font-mono text-mono-sm text-light-on-surface">ap-south-1</dd></div>
+              <div><dt class="text-light-on-surface-variant">Subscription</dt><dd class="font-semibold text-risk-low">Configured</dd></div>
+            </dl>
+
+            <p class="rounded bg-solar-yellow-soft px-3 py-2 font-body text-label-sm text-on-solar-yellow-soft">
+              Note: An existing SNS subscription configuration is distinct from active backend connectivity; no live emails are delivered from this frontend demo.
+            </p>
+          </section>
+
+          <!-- Data Storage Configuration -->
+          <section id="sec-storage" aria-labelledby="stor-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 id="stor-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Data Storage Configuration</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Configured AWS resource targets vs. active demo browser state</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">Not Connected</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <label for="cfg-storage-mode" class="font-body text-label-lg text-light-on-surface">Storage Option</label>
+                <select id="cfg-storage-mode" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+                  <option value="local" selected>Local Storage (Active Demo)</option>
+                  <option value="s3">AWS S3 (Configured Target)</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="cfg-db-mode" class="font-body text-label-lg text-light-on-surface">Database Option</label>
+                <select id="cfg-db-mode" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2">
+                  <option value="local" selected>Local Storage (Active Demo)</option>
+                  <option value="dynamodb">Amazon DynamoDB (Configured Target)</option>
+                </select>
+              </div>
+            </div>
+
+            <dl class="flex flex-col gap-2 rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-sm font-body text-body-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <dt class="text-light-on-surface-variant">S3 Bucket</dt>
+                <dd class="font-mono text-mono-sm text-light-on-surface break-all">solarguard-data-2026-project-527518120445-ap-south-1-an</dd>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-light-outline-variant pt-2">
+                <dt class="text-light-on-surface-variant">DynamoDB Table</dt>
+                <dd class="font-mono text-mono-sm text-light-on-surface">SolarGuardRecords</dd>
+              </div>
+            </dl>
+
+            <p class="font-body text-label-sm text-light-on-surface-variant text-pretty">
+              Resource names reflect planned AWS targets. No AWS IAM credentials or secrets are stored or exposed in the frontend.
+            </p>
+          </section>
+        </div>
+
+        <!-- 5. SYSTEM INFORMATION & ARCHITECTURE OVERVIEW -->
+        <section id="sec-system" aria-labelledby="sys-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="sys-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">System Information &amp; Architecture</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">SolarGuard technology stack and data flow overview (B.Tech CSE Project)</p>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">v1.0.0</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm"><span class="font-body text-label-sm text-light-on-surface-variant">Backend</span><p class="font-title text-title-md text-light-on-surface mt-0.5">Python Flask</p></div>
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm"><span class="font-body text-label-sm text-light-on-surface-variant">Frontend</span><p class="font-title text-title-md text-light-on-surface mt-0.5">HTML, CSS, JS</p></div>
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm"><span class="font-body text-label-sm text-light-on-surface-variant">Data Processing</span><p class="font-title text-title-md text-light-on-surface mt-0.5">Python &amp; pandas</p></div>
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm"><span class="font-body text-label-sm text-light-on-surface-variant">Cloud Storage</span><p class="font-title text-title-md text-light-on-surface mt-0.5">Amazon S3</p></div>
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm"><span class="font-body text-label-sm text-light-on-surface-variant">Database</span><p class="font-title text-title-md text-light-on-surface mt-0.5">Amazon DynamoDB</p></div>
+            <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm"><span class="font-body text-label-sm text-light-on-surface-variant">Notifications</span><p class="font-title text-title-md text-light-on-surface mt-0.5">Amazon SNS</p></div>
+          </div>
+
+          <p class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-sm font-body text-body-sm text-light-on-surface-variant text-pretty">
+            <strong class="font-semibold text-light-on-surface">Architecture Overview:</strong> CSV performance datasets are ingested via the Flask backend, validated and analyzed with Python/pandas for trend deviations, archived to Amazon S3 with metadata indexed in DynamoDB, and routed to Amazon SNS for operator alerts.
+          </p>
+        </section>
+
+        <!-- 6. SAVE, RESET & CANCEL CONTROLS -->
+        <section aria-label="Configuration Actions" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            Preferences are saved locally by the Flask backend. AWS integrations remain disconnected.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="st-cancel-btn" type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container">Cancel Changes</button>
+            <button id="st-reset-btn" type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-risk-high-bg text-risk-high font-body text-label-lg hover:opacity-90">Reset to Default</button>
+            <button id="st-save-btn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90">Save Settings</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog for Reset to Default -->
+  <div id="st-reset-modal" hidden role="dialog" aria-modal="true" aria-labelledby="st-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md">
+    <div class="fixed inset-0 bg-light-primary opacity-50"></div>
+    <div class="relative z-10 w-full max-w-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 id="st-modal-title" class="font-headline text-headline-md text-light-on-surface">Reset to Default Settings?</h2>
+      <p class="font-body text-body-sm text-light-on-surface-variant">This will restore all demonstration thresholds, prediction horizons, and notification toggles to their initial demo defaults.</p>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="st-modal-cancel" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg">Keep Current</button>
+        <button id="st-modal-confirm" type="button" class="px-3 py-1.5 rounded bg-risk-high text-light-on-primary font-body text-label-lg">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const notifBtn = document.getElementById('st-notif-btn');
+      const notifPopover = document.getElementById('st-notif-popover');
+      if (notifBtn && notifPopover) {
+        notifBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          notifPopover.hidden = !notifPopover.hidden;
+        });
+        document.addEventListener('click', () => { notifPopover.hidden = true; });
+      }
+
+      document.querySelectorAll('.sec-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const section = btn.closest('section');
+          const body = section ? section.querySelector('.sec-body') : null;
+          if (!body) return;
+          const isHidden = body.hidden;
+          body.hidden = !isHidden;
+          btn.setAttribute('aria-expanded', String(isHidden));
+          btn.textContent = isHidden ? 'Collapse' : 'Expand';
+        });
+      });
+
+      const banner = document.getElementById('st-feedback-banner');
+      const bannerText = document.getElementById('st-feedback-text');
+      const bannerClose = document.getElementById('st-feedback-close');
+      function showBanner(msg) {
+        if (bannerText) bannerText.textContent = msg;
+        if (banner) banner.hidden = false;
+      }
+      if (bannerClose && banner) bannerClose.addEventListener('click', () => { banner.hidden = true; });
+
+      const saveBtn = document.getElementById('st-save-btn');
+      const cancelBtn = document.getElementById('st-cancel-btn');
+      const resetBtn = document.getElementById('st-reset-btn');
+      const modal = document.getElementById('st-reset-modal');
+      const modalCancel = document.getElementById('st-modal-cancel');
+      const modalConfirm = document.getElementById('st-modal-confirm');
+
+      async function loadSavedSettings() {
+        const response = await fetch('{{ url_for("settings_api") }}');
+        if (!response.ok) throw new Error('Saved settings could not be loaded.');
+        const settings = await response.json();
+        Object.entries(settings).forEach(([id, value]) => {
+          const field = document.getElementById(id);
+          if (!field) return;
+          if (field.tagName === 'SELECT' &&
+              !Array.from(field.options).some((option) => option.value === value)) return;
+          field.value = value;
+        });
+      }
+
+      loadSavedSettings().catch((error) => showBanner(error.message));
+
+      if (saveBtn) saveBtn.addEventListener('click', async () => {
+        const settings = {};
+        document.querySelectorAll('[id^="cfg-"]').forEach((field) => {
+          if (!field.readOnly) settings[field.id] = field.value;
+        });
+        try {
+          const response = await fetch('{{ url_for("settings_api") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(settings)
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Settings could not be saved.');
+          showBanner('Settings saved to local application storage. AWS remains disconnected.');
+        } catch (error) {
+          showBanner(error.message || 'Settings could not be saved.');
+        }
+      });
+      if (cancelBtn) cancelBtn.addEventListener('click', async () => {
+        try {
+          await loadSavedSettings();
+          showBanner('Unsaved changes discarded.');
+        } catch (error) {
+          showBanner(error.message);
+        }
+      });
+      if (resetBtn && modal) resetBtn.addEventListener('click', () => { modal.hidden = false; });
+      if (modalCancel && modal) modalCancel.addEventListener('click', () => { modal.hidden = true; });
+      if (modalConfirm && modal) {
+        modalConfirm.addEventListener('click', () => {
+          modal.hidden = true;
+          fetch('{{ url_for("settings_api") }}', { method: 'DELETE' })
+            .then(async (response) => {
+              const result = await response.json();
+              if (!response.ok) throw new Error(result.error || 'Settings could not be reset.');
+              window.location.reload();
+            })
+            .catch((error) => showBanner(error.message));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

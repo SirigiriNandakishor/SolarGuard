@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+data/active_upload.csv
+data/active_upload.json
+storage/settings.json

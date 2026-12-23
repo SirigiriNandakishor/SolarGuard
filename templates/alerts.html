@@ -1,0 +1,763 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarGuard — Alert History (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-bg': '#0F1E36',
+        'sidebar-surface': '#1B2E4B',
+        'sidebar-text': '#F8FAFC',
+        'sidebar-muted': '#94A3B8',
+        'solar-yellow': '#F59E0B',
+        'solar-yellow-soft': '#FEF3C7',
+        'on-solar-yellow-soft': '#78350F',
+        'emerald-accent': '#10B981',
+        'emerald-soft': '#D1FAE5',
+        'on-emerald-soft': '#065F46',
+        'risk-low': '#047857',
+        'risk-low-bg': '#ECFDF5',
+        'risk-medium': '#92400E',
+        'risk-medium-bg': '#FFFBEB',
+        'risk-high': '#B91C1C',
+        'risk-high-bg': '#FEF2F2',
+        'light-primary': '#0F1E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2E8F0',
+        'light-on-primary-container': '#0F1E36',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#065F46',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F4F6F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EFF3F8',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F1E36',
+        'light-inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-enter {
+      animation: fadeSlideUp 320ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-enter {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Dark Navy Sidebar (Shared Shell) -->
+    <aside class="hidden md:flex w-[248px] shrink-0 bg-sidebar-bg text-sidebar-text min-h-[1024px] flex-col justify-between border-r border-sidebar-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- SolarGuard Logo & Branding -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-9 h-9 rounded bg-sidebar-surface flex items-center justify-center shrink-0 border border-light-outline">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" class="fill-solar-yellow"></circle>
+              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" class="stroke-solar-yellow" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M12 17.5c3.04 0 5.5-2.46 5.5-5.5" class="stroke-emerald-accent" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-sidebar-text" data-design-text-token="headline-md">SolarGuard</span>
+            <span class="font-body text-label-sm text-sidebar-muted" data-design-text-token="label-sm">Predictive Ops</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="{{ url_for('dashboard') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">Overview</span>
+          </a>
+          <a href="{{ url_for('performance') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="body-md">Performance Monitoring</span>
+          </a>
+          <a href="{{ url_for('predictions') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="body-md">Predictions</span>
+          </a>
+          <a href="{{ url_for('risk_analysis') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">troubleshoot</span>
+            <span data-design-text-token="body-md">Diagnostics</span>
+          </a>
+          <a href="{{ url_for('recommendations') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">build_circle</span>
+            <span data-design-text-token="body-md">Recommendations</span>
+          </a>
+          <a href="#alert-history-table" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2.5 rounded bg-sidebar-surface text-sidebar-text font-body text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-solar-yellow text-[20px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg">Alert History</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded-full bg-solar-yellow text-light-primary font-body text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+          <a href="{{ url_for('data_management') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">database</span>
+            <span data-design-text-token="body-md">Data Management</span>
+          </a>
+          <a href="{{ url_for('settings') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Demo Environment Notice in Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-surface">
+        <div class="rounded bg-sidebar-surface p-gutter-sm flex flex-col gap-1">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-solar-yellow text-[16px]" aria-hidden="true">science</span>
+            <span class="font-body text-label-sm text-sidebar-text uppercase" data-design-text-token="label-sm">DEMO ENVIRONMENT</span>
+          </div>
+          <p class="font-body text-body-sm text-sidebar-muted" data-design-text-token="body-sm">
+            Simulated CSV dataset active. No live hardware sensors connected.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header (Shared Shell) -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md sticky top-0 z-20">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex flex-col">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Alert History</h1>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">
+                  <span data-design-text-token="label-sm">Demo Data</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Monitor, review, and track solar performance alerts generated by SolarGuard.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <label for="ah-plant-selector" class="font-body text-label-sm text-light-on-surface-variant sr-only">Select Solar Plant</label>
+              <select id="ah-plant-selector" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg py-1.5 pl-3 pr-8 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="mojave">Mojave Ridge Array — Plant A (Demo)</option>
+                <option value="sonora">Sonora Valley Site — Plant B (Demo)</option>
+                <option value="atacama">Atacama North — Plant C (Demo)</option>
+              </select>
+            </div>
+
+            <div class="relative">
+              <button id="ah-notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open 3 unread notifications" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              </button>
+              <span aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-solar-yellow text-light-primary font-body text-label-sm tabular-nums">3</span>
+              <div id="ah-notif-popover" hidden class="absolute right-0 mt-2 w-80 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-md z-30 flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Demo Alerts</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">DEMO DATA</span>
+                </div>
+                <ul class="flex flex-col gap-2 text-body-sm">
+                  <li class="flex items-start justify-between gap-2">
+                    <span class="text-light-on-surface">ALT-2026-106: Inverter deviation</span>
+                    <span class="shrink-0 px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high text-label-sm">High</span>
+                  </li>
+                  <li class="flex items-start justify-between gap-2">
+                    <span class="text-light-on-surface">ALT-2026-105: Temperature trend</span>
+                    <span class="shrink-0 px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high text-label-sm">High</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+              <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg" aria-hidden="true">ER</div>
+              <div class="flex flex-col">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Elena Rostova</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Plant Ops Lead</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-section">
+        {% include "_analysis_summary.html" %}
+
+        <!-- Demo Disclaimer Banner -->
+        <div role="note" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm shadow-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-solar-yellow-soft text-[20px]" aria-hidden="true">info</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              <strong class="font-semibold text-light-on-surface">Demo Data Only:</strong> Sample alerts are generated from offline CSV simulations. No live solar hardware is connected, alerts do not represent confirmed physical faults, and no real emails were dispatched.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">DEMO DATA · DEC 21, 2026</span>
+        </div>
+
+        <!-- 1. ALERT SUMMARY CARDS -->
+        <section aria-labelledby="ah-summary-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="ah-summary-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Alert Summary</h2>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Simulated Alert Log (Demo Data)</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total Alerts</h3>
+                <span class="w-8 h-8 rounded bg-light-surface-container flex items-center justify-center text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+                </span>
+              </header>
+              <p class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">6</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Illustrative demo alert records</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">High Priority Alerts</h3>
+                <span class="w-8 h-8 rounded bg-risk-high-bg flex items-center justify-center text-risk-high shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+                </span>
+              </header>
+              <p class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">2</p>
+              <p class="font-body text-label-sm text-risk-high" data-design-text-token="label-sm">1 Active · 1 Acknowledged (Demo)</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Medium Priority Alerts</h3>
+                <span class="w-8 h-8 rounded bg-risk-medium-bg flex items-center justify-center text-risk-medium shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+                </span>
+              </header>
+              <p class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">2</p>
+              <p class="font-body text-label-sm text-risk-medium" data-design-text-token="label-sm">Trend monitoring (Demo Data)</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Resolved Alerts</h3>
+                <span class="w-8 h-8 rounded bg-risk-low-bg flex items-center justify-center text-risk-low shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                </span>
+              </header>
+              <p class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">2</p>
+              <p class="font-body text-label-sm text-risk-low" data-design-text-token="label-sm">Simulated historical closures</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. ALERT FILTERS + ALERT HISTORY TABLE -->
+        <section id="alert-history-table" aria-labelledby="ah-table-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 id="ah-table-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Alert History Log</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Filter illustrative alerts and click View Details to inspect readings and simulated notification timeline</p>
+            </div>
+            <button id="ah-clear-filters" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-sm hover:bg-light-surface-container">Clear Filters</button>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <label for="ah-search-input" class="sr-only">Search alerts</label>
+              <input id="ah-search-input" type="search" placeholder="Search alerts, ID, component..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm pl-8 pr-3 py-1.5 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div>
+              <label for="ah-severity-select" class="sr-only">Filter by severity</label>
+              <select id="ah-severity-select" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm py-1.5 px-3 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="all">Severity: All</option>
+                <option value="high">Severity: High</option>
+                <option value="medium">Severity: Medium</option>
+                <option value="low">Severity: Low</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ah-status-select" class="sr-only">Filter by status</label>
+              <select id="ah-status-select" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm py-1.5 px-3 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="all">Status: All</option>
+                <option value="active">Status: Active</option>
+                <option value="acknowledged">Status: Acknowledged</option>
+                <option value="resolved">Status: Resolved</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ah-date-select" class="sr-only">Filter by date range</label>
+              <select id="ah-date-select" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm py-1.5 px-3 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="all">Date Range: All Demo Dates</option>
+                <option value="24h">Last 24 Hours (Dec 21)</option>
+                <option value="7d">Last 7 Days (Dec 15–21)</option>
+                <option value="30d">Last 30 Days</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-gutter-sm py-2.5 font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Alert ID</th>
+                  <th class="px-gutter-sm py-2.5 font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Alert Title</th>
+                  <th class="px-gutter-sm py-2.5 font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Component</th>
+                  <th class="px-gutter-sm py-2.5 font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Alert Description</th>
+                  <th class="px-gutter-sm py-2.5 font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Severity</th>
+                  <th class="px-gutter-sm py-2.5 font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Date &amp; Time</th>
+                  <th class="px-gutter-sm py-2.5 font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Status</th>
+                  <th class="px-gutter-sm py-2.5 font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <tr class="ah-row hover:bg-light-surface-container-low" data-id="ALT-2026-106" data-severity="high" data-status="active" data-range="24h">
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface tabular-nums">ALT-2026-106</td>
+                  <td class="px-gutter-sm py-2.5 font-semibold text-light-on-surface">Possible inverter performance deviation</td>
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface-variant">INV-02</td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant">Conversion efficiency dipped 4.2% below baseline</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high text-label-sm">High</span></td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant tabular-nums">Dec 21, 14:32</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft text-label-sm">Active</span></td>
+                  <td class="px-gutter-sm py-2.5"><button type="button" class="ah-view-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container" data-alert="ALT-2026-106">View Details</button></td>
+                </tr>
+                <tr class="ah-row hover:bg-light-surface-container-low" data-id="ALT-2026-105" data-severity="high" data-status="acknowledged" data-range="24h">
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface tabular-nums">ALT-2026-105</td>
+                  <td class="px-gutter-sm py-2.5 font-semibold text-light-on-surface">Unusual temperature trend</td>
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface-variant">TMP-A4</td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant">Module surface +4.1 °C above Array A3</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high text-label-sm">High</span></td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant tabular-nums">Dec 21, 13:15</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Acknowledged</span></td>
+                  <td class="px-gutter-sm py-2.5"><button type="button" class="ah-view-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container" data-alert="ALT-2026-105">View Details</button></td>
+                </tr>
+                <tr class="ah-row hover:bg-light-surface-container-low" data-id="ALT-2026-104" data-severity="medium" data-status="active" data-range="7d">
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface tabular-nums">ALT-2026-104</td>
+                  <td class="px-gutter-sm py-2.5 font-semibold text-light-on-surface">Voltage fluctuation detected</td>
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface-variant">STR-B3</td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant">Morning MPPT voltage ripple (+/- 4.2 V)</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium text-label-sm">Medium</span></td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant tabular-nums">Dec 20, 09:40</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft text-label-sm">Active</span></td>
+                  <td class="px-gutter-sm py-2.5"><button type="button" class="ah-view-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container" data-alert="ALT-2026-104">View Details</button></td>
+                </tr>
+                <tr class="ah-row hover:bg-light-surface-container-low" data-id="ALT-2026-103" data-severity="medium" data-status="acknowledged" data-range="7d">
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface tabular-nums">ALT-2026-103</td>
+                  <td class="px-gutter-sm py-2.5 font-semibold text-light-on-surface">Declining power generation trend</td>
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface-variant">PLANT-A</td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant">7-day rolling kWh yield declined 2.1%</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium text-label-sm">Medium</span></td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant tabular-nums">Dec 19, 16:05</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">Acknowledged</span></td>
+                  <td class="px-gutter-sm py-2.5"><button type="button" class="ah-view-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container" data-alert="ALT-2026-103">View Details</button></td>
+                </tr>
+                <tr class="ah-row hover:bg-light-surface-container-low" data-id="ALT-2026-102" data-severity="low" data-status="resolved" data-range="7d">
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface tabular-nums">ALT-2026-102</td>
+                  <td class="px-gutter-sm py-2.5 font-semibold text-light-on-surface">Possible current variation</td>
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface-variant">STR-B3</td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant">String current varied -1.8 A vs. nominal</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low text-label-sm">Low</span></td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant tabular-nums">Dec 17, 11:20</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low text-label-sm">Resolved</span></td>
+                  <td class="px-gutter-sm py-2.5"><button type="button" class="ah-view-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container" data-alert="ALT-2026-102">View Details</button></td>
+                </tr>
+                <tr class="ah-row hover:bg-light-surface-container-low" data-id="ALT-2026-101" data-severity="low" data-status="resolved" data-range="30d">
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface tabular-nums">ALT-2026-101</td>
+                  <td class="px-gutter-sm py-2.5 font-semibold text-light-on-surface">Minor morning irradiance lag</td>
+                  <td class="px-gutter-sm py-2.5 font-mono text-mono-sm text-light-on-surface-variant">ARR-C1</td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant">East perimeter ramp delayed 35 min</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low text-label-sm">Low</span></td>
+                  <td class="px-gutter-sm py-2.5 text-light-on-surface-variant tabular-nums">Dec 15, 08:15</td>
+                  <td class="px-gutter-sm py-2.5"><span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low text-label-sm">Resolved</span></td>
+                  <td class="px-gutter-sm py-2.5"><button type="button" class="ah-view-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container" data-alert="ALT-2026-101">View Details</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="ah-empty-state" hidden class="text-center py-gutter-md font-body text-body-sm text-light-on-surface-variant">No demonstration alerts match the selected filters.</p>
+        </section>
+
+        <!-- 3. ALERT DETAILS PANEL + TIMELINE + EMAIL NOTIFICATION SUMMARY -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+
+          <!-- Alert Details Panel & Timeline (2 cols) -->
+          <section aria-labelledby="ah-detail-heading" class="lg:col-span-2 card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-gutter-sm">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span id="det-id" class="font-mono text-mono-sm text-light-on-surface-variant">ALT-2026-106</span>
+                  <span id="det-sev" class="px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high font-body text-label-sm">High</span>
+                  <span id="det-status" class="px-2 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">Active (Demo)</span>
+                </div>
+                <h2 id="ah-detail-heading" class="font-headline text-headline-md text-light-on-surface mt-1" data-design-text-token="headline-md">Possible inverter performance deviation</h2>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Demo Alert Record</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="rounded bg-light-surface-container-low p-gutter-sm">
+                <span class="font-body text-label-sm text-light-on-surface-variant">Related Component</span>
+                <p id="det-comp" class="font-mono text-mono-sm text-light-on-surface mt-0.5">INV-02 · Inverter 02</p>
+              </div>
+              <div class="rounded bg-light-surface-container-low p-gutter-sm">
+                <span class="font-body text-label-sm text-light-on-surface-variant">Detection Date</span>
+                <p id="det-date" class="font-body text-body-sm text-light-on-surface tabular-nums mt-0.5">Dec 21, 2026 · 14:32 (Demo)</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+              <p><strong class="font-semibold text-light-on-surface">Supporting readings (Demo):</strong> <span id="det-readings">DC-to-AC conversion efficiency 93.4% vs. 97.6% baseline; cabinet temp 48.1 °C.</span></p>
+              <p><strong class="font-semibold text-light-on-surface">Reason for alert:</strong> <span id="det-reason">Exceeded the illustrative -3.5% rolling inverter deviation threshold in CSV simulation.</span></p>
+              <p><strong class="font-semibold text-light-on-surface">Related recommendation:</strong> <a id="det-rec" href="{{ url_for('recommendations') }}" class="text-light-primary underline font-semibold">Investigate possible inverter performance deviation (REC-2026-091)</a></p>
+            </div>
+
+            <!-- Expandable Alert Timeline -->
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Alert Lifecycle Timeline (Simulated Events)</h3>
+                <button id="ah-toggle-timeline" type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-sm" aria-expanded="true">Collapse Timeline</button>
+              </div>
+
+              <ol id="ah-timeline-list" class="flex flex-col gap-2">
+                <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="font-body text-label-lg text-light-on-surface">1. Alert Generated</span>
+                    <p class="font-body text-label-sm text-light-on-surface-variant">Simulated CSV rule triggered ALT-2026-106</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 21, 14:32 (Sim)</span>
+                </li>
+                <li class="rounded border border-light-outline-variant bg-light-surface-container-low p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="font-body text-label-lg text-light-on-surface">2. Email Notification Attempted</span>
+                    <p class="font-body text-label-sm text-on-solar-yellow-soft">Simulated Event Only — No actual email sent</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Demo Placeholder</span>
+                </li>
+                <li class="rounded border border-light-outline-variant p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="font-body text-label-lg text-light-on-surface">3. Acknowledgement Recorded</span>
+                    <p id="tl-ack-note" class="font-body text-label-sm text-light-on-surface-variant">Awaiting operator review in demo</p>
+                  </div>
+                  <span id="tl-ack-time" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Pending</span>
+                </li>
+                <li class="rounded border border-light-outline-variant p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="font-body text-label-lg text-light-on-surface">4. Alert Resolved</span>
+                    <p id="tl-res-note" class="font-body text-label-sm text-light-on-surface-variant">Not yet closed in demo dataset</p>
+                  </div>
+                  <span id="tl-res-time" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Pending</span>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- Email Notification Summary Card (1 col) -->
+          <aside aria-labelledby="ah-email-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 id="ah-email-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Email Notification Summary</h2>
+              <span class="w-8 h-8 rounded bg-light-surface-container flex items-center justify-center text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+              </span>
+            </div>
+
+            <dl class="flex flex-col gap-gutter-sm font-body text-body-sm">
+              <div class="rounded bg-light-surface-container-low p-gutter-sm flex flex-col gap-0.5">
+                <dt class="text-label-sm text-light-on-surface-variant">Notification Channel</dt>
+                <dd class="font-semibold text-light-on-surface">Email via AWS SNS</dd>
+              </div>
+              <div class="rounded bg-light-surface-container-low p-gutter-sm flex flex-col gap-0.5">
+                <dt class="text-label-sm text-light-on-surface-variant">Subscription Status</dt>
+                <dd class="font-semibold text-risk-low">Configured</dd>
+              </div>
+              <div class="rounded bg-light-surface-container-low p-gutter-sm flex flex-col gap-0.5">
+                <dt class="text-label-sm text-light-on-surface-variant">Delivery Status</dt>
+                <dd class="font-semibold text-on-solar-yellow-soft">Demonstration only unless actual delivery data is available</dd>
+              </div>
+            </dl>
+
+            <div class="rounded bg-solar-yellow-soft p-gutter-sm flex items-start gap-2">
+              <span class="material-symbols-outlined text-on-solar-yellow-soft text-[18px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+              <p class="font-body text-label-sm text-on-solar-yellow-soft text-pretty" data-design-text-token="label-sm">
+                No live AWS SNS delivery logs are connected in this demo view. Alerts shown here are illustrative and do not confirm physical faults or sent emails.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const notifBtn = document.getElementById('ah-notif-btn');
+      const notifPopover = document.getElementById('ah-notif-popover');
+      if (notifBtn && notifPopover) {
+        notifBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          notifPopover.hidden = !notifPopover.hidden;
+        });
+        document.addEventListener('click', () => { notifPopover.hidden = true; });
+      }
+
+      const alertDetails = {
+        'ALT-2026-106': {
+          title: 'Possible inverter performance deviation',
+          sev: 'High',
+          sevClass: 'px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high font-body text-label-sm',
+          status: 'Active (Demo)',
+          comp: 'INV-02 · Inverter 02',
+          date: 'Dec 21, 2026 · 14:32 (Demo)',
+          readings: 'DC-to-AC conversion efficiency 93.4% vs. 97.6% baseline; cabinet temp 48.1 °C.',
+          reason: 'Exceeded the illustrative -3.5% rolling inverter deviation threshold in CSV simulation.',
+          rec: 'Investigate possible inverter performance deviation (REC-2026-091)',
+          ack: 'Pending',
+          res: 'Pending'
+        },
+        'ALT-2026-105': {
+          title: 'Unusual temperature trend',
+          sev: 'High',
+          sevClass: 'px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high font-body text-label-sm',
+          status: 'Acknowledged (Demo)',
+          comp: 'TMP-A4 · Module Array A4',
+          date: 'Dec 21, 2026 · 13:15 (Demo)',
+          readings: 'Module back-sheet 56.4 °C vs. 52.3 °C on adjacent Array A3.',
+          reason: 'Sustained +3.5 °C thermal delta across 3 consecutive afternoon intervals.',
+          rec: 'Check for unusual temperature trends (REC-2026-090)',
+          ack: 'Dec 21, 13:40 (Sim)',
+          res: 'Pending'
+        },
+        'ALT-2026-104': {
+          title: 'Voltage fluctuation detected',
+          sev: 'Medium',
+          sevClass: 'px-2 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium font-body text-label-sm',
+          status: 'Active (Demo)',
+          comp: 'STR-B3 · String B3',
+          date: 'Dec 20, 2026 · 09:40 (Demo)',
+          readings: 'Morning MPPT ripple +/- 4.2 V around 614 V nominal.',
+          reason: 'Variance slightly exceeded nominal 2.5 V demo band.',
+          rec: 'Review voltage and current fluctuations (REC-2026-088)',
+          ack: 'Pending',
+          res: 'Pending'
+        },
+        'ALT-2026-103': {
+          title: 'Declining power generation trend',
+          sev: 'Medium',
+          sevClass: 'px-2 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium font-body text-label-sm',
+          status: 'Acknowledged (Demo)',
+          comp: 'PLANT-A · Array Section B',
+          date: 'Dec 19, 2026 · 16:05 (Demo)',
+          readings: '7-day rolling kWh yield declined 2.1% compared to Section A.',
+          reason: 'Multi-day downward slope flagged by trend heuristic.',
+          rec: 'Review recent power-generation trends (REC-2026-086)',
+          ack: 'Dec 19, 17:10 (Sim)',
+          res: 'Pending'
+        },
+        'ALT-2026-102': {
+          title: 'Possible current variation',
+          sev: 'Low',
+          sevClass: 'px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low font-body text-label-sm',
+          status: 'Resolved (Demo)',
+          comp: 'STR-B3 · String B3',
+          date: 'Dec 17, 2026 · 11:20 (Demo)',
+          readings: 'String current varied -1.8 A vs. nominal curve.',
+          reason: 'Temporary current dip flagged in simulated log.',
+          rec: 'Inspect possible electrical connection issues (REC-2026-089)',
+          ack: 'Dec 17, 12:00 (Sim)',
+          res: 'Dec 18, 09:00 (Sim)'
+        },
+        'ALT-2026-101': {
+          title: 'Minor morning irradiance lag',
+          sev: 'Low',
+          sevClass: 'px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low font-body text-label-sm',
+          status: 'Resolved (Demo)',
+          comp: 'ARR-C1 · East Perimeter',
+          date: 'Dec 15, 2026 · 08:15 (Demo)',
+          readings: 'Morning output ramp delayed 35 minutes vs. expected curve.',
+          reason: 'Seasonal low-angle shading pattern in demo dataset.',
+          rec: 'Check for possible panel shading (REC-2026-087)',
+          ack: 'Dec 15, 09:30 (Sim)',
+          res: 'Dec 16, 10:15 (Sim)'
+        }
+      };
+
+      document.querySelectorAll('.ah-view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.alert;
+          const d = alertDetails[id];
+          if (!d) return;
+          document.getElementById('det-id').textContent = id;
+          document.getElementById('ah-detail-heading').textContent = d.title;
+          const sevEl = document.getElementById('det-sev');
+          sevEl.textContent = d.sev;
+          sevEl.className = d.sevClass;
+          document.getElementById('det-status').textContent = d.status;
+          document.getElementById('det-comp').textContent = d.comp;
+          document.getElementById('det-date').textContent = d.date;
+          document.getElementById('det-readings').textContent = d.readings;
+          document.getElementById('det-reason').textContent = d.reason;
+          document.getElementById('det-rec').textContent = d.rec;
+          document.getElementById('tl-ack-time').textContent = d.ack;
+          document.getElementById('tl-res-time').textContent = d.res;
+        });
+      });
+
+      // Timeline toggle
+      const tlBtn = document.getElementById('ah-toggle-timeline');
+      const tlList = document.getElementById('ah-timeline-list');
+      if (tlBtn && tlList) {
+        tlBtn.addEventListener('click', () => {
+          const isHidden = tlList.hidden;
+          tlList.hidden = !isHidden;
+          tlBtn.setAttribute('aria-expanded', String(isHidden));
+          tlBtn.textContent = isHidden ? 'Collapse Timeline' : 'Expand Timeline';
+        });
+      }
+
+      // Filters
+      const searchIn = document.getElementById('ah-search-input');
+      const sevSel = document.getElementById('ah-severity-select');
+      const statusSel = document.getElementById('ah-status-select');
+      const dateSel = document.getElementById('ah-date-select');
+      const clearBtn = document.getElementById('ah-clear-filters');
+      const emptyEl = document.getElementById('ah-empty-state');
+
+      function applyFilters() {
+        const q = (searchIn.value || '').trim().toLowerCase();
+        const sv = sevSel.value;
+        const st = statusSel.value;
+        const dt = dateSel.value;
+        let visible = 0;
+
+        document.querySelectorAll('.ah-row').forEach((row) => {
+          const matchQ = !q || row.textContent.toLowerCase().includes(q);
+          const matchSv = sv === 'all' || row.dataset.severity === sv;
+          const matchSt = st === 'all' || row.dataset.status === st;
+          const matchDt = dt === 'all' || dt === '30d' || (dt === '7d' && (row.dataset.range === '24h' || row.dataset.range === '7d')) || (dt === '24h' && row.dataset.range === '24h');
+          const show = matchQ && matchSv && matchSt && matchDt;
+          row.hidden = !show;
+          if (show) visible++;
+        });
+        emptyEl.hidden = visible > 0;
+      }
+
+      [searchIn, sevSel, statusSel, dateSel].forEach((el) => {
+        if (el) el.addEventListener('input', applyFilters);
+        if (el) el.addEventListener('change', applyFilters);
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          searchIn.value = '';
+          sevSel.value = 'all';
+          statusSel.value = 'all';
+          dateSel.value = 'all';
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

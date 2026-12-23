@@ -1,0 +1,822 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarGuard — Performance Analytics (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-bg': '#0F1E36',
+        'sidebar-surface': '#1B2E4B',
+        'sidebar-text': '#F8FAFC',
+        'sidebar-muted': '#94A3B8',
+        'solar-yellow': '#F59E0B',
+        'solar-yellow-soft': '#FEF3C7',
+        'on-solar-yellow-soft': '#78350F',
+        'emerald-accent': '#10B981',
+        'emerald-soft': '#D1FAE5',
+        'on-emerald-soft': '#065F46',
+        'risk-low': '#047857',
+        'risk-low-bg': '#ECFDF5',
+        'risk-medium': '#92400E',
+        'risk-medium-bg': '#FFFBEB',
+        'risk-high': '#B91C1C',
+        'risk-high-bg': '#FEF2F2',
+        'light-primary': '#0F1E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2E8F0',
+        'light-on-primary-container': '#0F1E36',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#065F46',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F4F6F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EFF3F8',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F1E36',
+        'light-inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-enter {
+      animation: fadeSlideUp 320ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .gauge-ring {
+      transition: stroke-dashoffset 450ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-enter {
+        animation: none !important;
+      }
+      .gauge-ring {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Dark Navy Sidebar (Shared Shell) -->
+    <aside class="hidden md:flex w-[248px] shrink-0 bg-sidebar-bg text-sidebar-text min-h-[1024px] flex-col justify-between border-r border-sidebar-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- SolarGuard Logo & Branding -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-9 h-9 rounded bg-sidebar-surface flex items-center justify-center shrink-0 border border-light-outline">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" class="fill-solar-yellow"></circle>
+              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" class="stroke-solar-yellow" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M12 17.5c3.04 0 5.5-2.46 5.5-5.5" class="stroke-emerald-accent" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-sidebar-text" data-design-text-token="headline-md">SolarGuard</span>
+            <span class="font-body text-label-sm text-sidebar-muted" data-design-text-token="label-sm">Predictive Ops</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="{{ url_for('dashboard') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">Dashboard</span>
+          </a>
+          <a href="{{ url_for('performance') }}" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded bg-sidebar-surface text-sidebar-text font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-solar-yellow text-[20px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg">Performance Analytics</span>
+          </a>
+          <a href="{{ url_for('predictions') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="body-md">Predictions</span>
+          </a>
+          <a href="{{ url_for('risk_analysis') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">troubleshoot</span>
+            <span data-design-text-token="body-md">Diagnostics</span>
+          </a>
+          <a href="{{ url_for('recommendations') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">build_circle</span>
+            <span data-design-text-token="body-md">Recommendations</span>
+          </a>
+          <a href="{{ url_for('alerts') }}" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="body-md">Alert History</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded-full bg-solar-yellow text-light-primary font-body text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+          <a href="{{ url_for('data_management') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">database</span>
+            <span data-design-text-token="body-md">Data Management</span>
+          </a>
+          <a href="{{ url_for('settings') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Demo Environment Notice in Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-surface">
+        <div class="rounded bg-sidebar-surface p-gutter-sm flex flex-col gap-1">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-solar-yellow text-[16px]" aria-hidden="true">science</span>
+            <span class="font-body text-label-sm text-sidebar-text uppercase" data-design-text-token="label-sm">DEMO ENVIRONMENT</span>
+          </div>
+          <p class="font-body text-body-sm text-sidebar-muted" data-design-text-token="body-sm">
+            Simulated CSV dataset active. No live hardware sensors connected.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header (Shared Shell) -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md sticky top-0 z-20">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex flex-col">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Performance Analytics</h1>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">
+                  <span data-design-text-token="label-sm">DEMO DATA</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums text-balance" data-design-text-token="body-sm">Monday, Dec 21, 2026 · Offline CSV telemetry analysis</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- Solar Plant Selector -->
+            <div class="flex items-center gap-gutter-sm">
+              <label for="pa-plant-selector" class="font-body text-label-sm text-light-on-surface-variant sr-only">Select Solar Plant</label>
+              <select id="pa-plant-selector" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg py-1.5 pl-3 pr-8 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="mojave">Mojave Ridge Array — Plant A (Demo)</option>
+                <option value="sonora">Sonora Valley Site — Plant B (Demo)</option>
+                <option value="atacama">Atacama North — Plant C (Demo)</option>
+              </select>
+            </div>
+
+            <!-- Notification Icon Button & Popover -->
+            <div class="relative">
+              <button id="pa-notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open 3 unread notifications" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              </button>
+              <span aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-solar-yellow text-light-primary font-body text-label-sm tabular-nums">3</span>
+              <div id="pa-notif-popover" hidden class="absolute right-0 mt-2 w-80 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-md z-30 flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Demo Alerts</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">DEMO DATA</span>
+                </div>
+                <ul class="flex flex-col gap-2 text-body-sm">
+                  <li class="flex items-start justify-between gap-2">
+                    <span class="text-light-on-surface">String B3 efficiency drop &gt; 6%</span>
+                    <span class="shrink-0 px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high text-label-sm">High</span>
+                  </li>
+                  <li class="flex items-start justify-between gap-2">
+                    <span class="text-light-on-surface">Inverter 02 temp &gt; 45 °C</span>
+                    <span class="shrink-0 px-2 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium text-label-sm">Medium</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- User Profile Area -->
+            <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+              <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg" aria-hidden="true">ER</div>
+              <div class="flex flex-col">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Elena Rostova</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Plant Ops Lead</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Analytics Content -->
+      <main class="flex-1 px-gutter-lg py-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-section">
+        {% include "_analysis_summary.html" %}
+
+        <!-- Date-Range & Filter Toolbar -->
+        <section aria-label="Analytics filter controls" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-secondary text-[20px]" aria-hidden="true">calendar_month</span>
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Analysis Window</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dec 15 – Dec 21, 2026 (Demo CSV)</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5" role="group" aria-label="Date range presets">
+              <button type="button" data-window="7d" class="pa-window-btn px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-body text-label-sm tabular-nums">7D</button>
+              <button type="button" data-window="14d" class="pa-window-btn px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm tabular-nums">14D</button>
+              <button type="button" data-window="30d" class="pa-window-btn px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm tabular-nums">30D</button>
+              <button type="button" data-window="90d" class="pa-window-btn px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm tabular-nums">90D</button>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">No live sensors connected</span>
+          </div>
+        </section>
+
+        <!-- Loading Banner (Hidden unless switching plant/window) -->
+        <div id="pa-loading" hidden role="status" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm shadow-sm">
+          <span class="material-symbols-outlined text-light-secondary text-[20px] animate-spin" aria-hidden="true">progress_activity</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Recalculating demonstration performance curves...</span>
+        </div>
+
+        <!-- 1. OVERVIEW METRIC CARDS (4 Cards) -->
+        <section aria-labelledby="pa-kpi-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="pa-kpi-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Period Performance Summary</h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Simulated CSV Aggregation (Demo Data)</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Card 1: Total Energy Generated (kWh) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total Energy Generated (kWh)</h3>
+                <span class="w-8 h-8 rounded bg-solar-yellow-soft flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-solar-yellow-soft text-[18px]" aria-hidden="true">wb_sunny</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <p id="pa-kpi-energy" class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">33,420 kWh</p>
+                <p id="pa-kpi-energy-sub" class="font-body text-body-sm text-risk-low tabular-nums" data-design-text-token="body-sm">+3.8% vs. prior 7-day period</p>
+              </div>
+            </article>
+
+            <!-- Card 2: Average Efficiency (%) with Circular Gauge -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="animation-delay: 60ms;" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Average Efficiency (%)</h3>
+                <span class="w-8 h-8 rounded bg-emerald-soft flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-emerald-soft text-[18px]" aria-hidden="true">bolt</span>
+                </span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-1">
+                  <p id="pa-kpi-eff" class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">84.6%</p>
+                  <p id="pa-kpi-eff-sub" class="font-body text-body-sm text-risk-medium tabular-nums text-balance" data-design-text-token="body-sm">-2.1% below seasonal target</p>
+                </div>
+                <svg class="w-14 h-14 shrink-0" viewBox="0 0 56 56" role="img" aria-label="Average efficiency circular gauge">
+                  <circle cx="28" cy="28" r="22" fill="none" class="stroke-light-surface-container-high" stroke-width="5"></circle>
+                  <circle id="pa-eff-ring" cx="28" cy="28" r="22" fill="none" class="stroke-emerald-accent gauge-ring" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="21.3" transform="rotate(-90 28 28)"></circle>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Card 3: Average Panel Temperature (°C) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="animation-delay: 120ms;" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Avg Panel Temperature (°C)</h3>
+                <span class="w-8 h-8 rounded bg-solar-yellow-soft flex items-center justify-center">
+                  <span class="material-symbols-outlined text-on-solar-yellow-soft text-[18px]" aria-hidden="true">device_thermostat</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <p id="pa-kpi-temp" class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">46.2 °C</p>
+                <p id="pa-kpi-temp-sub" class="font-body text-body-sm text-light-on-surface-variant tabular-nums text-balance" data-design-text-token="body-sm">+14.8 °C above ambient avg</p>
+              </div>
+            </article>
+
+            <!-- Card 4: Performance Change (%) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="animation-delay: 180ms;" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Performance Change (%)</h3>
+                <span class="w-8 h-8 rounded bg-risk-medium-bg flex items-center justify-center">
+                  <span class="material-symbols-outlined text-risk-medium text-[18px]" aria-hidden="true">trending_down</span>
+                </span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-gutter-sm">
+                  <p id="pa-kpi-change" class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">-2.4%</p>
+                  <span id="pa-kpi-change-badge" class="px-2.5 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium font-body text-label-sm" data-design-text-token="label-sm">Drift</span>
+                </div>
+                <p id="pa-kpi-change-sub" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">7-day rolling delta (String B3)</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. ENERGY GENERATION ANALYSIS (Daily / Weekly / Monthly + Actual vs Expected) -->
+        <section id="generation-analysis" aria-labelledby="gen-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <h2 id="gen-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Energy Generation Analysis</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Actual energy vs. expected baseline generation (kWh · Demo Data)</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- Series Toggles -->
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" id="toggle-actual-series" aria-pressed="true" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low font-body text-label-sm text-light-on-surface">
+                  <span class="w-3 h-0.5 bg-emerald-accent inline-block"></span>
+                  <span data-design-text-token="label-sm">Actual Energy</span>
+                </button>
+                <button type="button" id="toggle-expected-series" aria-pressed="true" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low font-body text-label-sm text-light-on-surface">
+                  <span class="w-3 h-0.5 border-t-2 border-dashed border-solar-yellow inline-block"></span>
+                  <span data-design-text-token="label-sm">Expected Energy</span>
+                </button>
+              </div>
+              <!-- Daily / Weekly / Monthly Filters -->
+              <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5" role="group" aria-label="Granularity filter">
+                <button type="button" data-gran="daily" class="pa-gran-btn px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-body text-label-sm">Daily</button>
+                <button type="button" data-gran="weekly" class="pa-gran-btn px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm">Weekly</button>
+                <button type="button" data-gran="monthly" class="pa-gran-btn px-gutter-sm py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-sm">Monthly</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="w-full overflow-hidden relative">
+            <div id="gen-tooltip" hidden class="pointer-events-none absolute z-20 rounded bg-sidebar-bg text-sidebar-text px-gutter-sm py-1.5 shadow-md border border-light-outline text-label-sm tabular-nums">
+              <div id="gen-tt-label" class="font-mono text-mono-sm text-solar-yellow">Dec 21</div>
+              <div id="gen-tt-actual" class="font-body text-label-sm">Actual: 4,820 kWh</div>
+              <div id="gen-tt-expected" class="font-body text-label-sm text-sidebar-muted">Expected: 5,280 kWh</div>
+            </div>
+            <svg id="gen-chart" viewBox="0 0 920 250" class="w-full h-auto" role="img" aria-label="Energy generation analysis line chart">
+              <!-- Gridlines -->
+              <line x1="56" y1="24" x2="896" y2="24" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+              <line x1="56" y1="74" x2="896" y2="74" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+              <line x1="56" y1="124" x2="896" y2="124" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+              <line x1="56" y1="174" x2="896" y2="174" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+              <line x1="56" y1="214" x2="896" y2="214" class="stroke-light-outline-variant" stroke-width="1"></line>
+
+              <!-- Y-Axis -->
+              <text x="46" y="28" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">6,000</text>
+              <text x="46" y="78" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">5,000</text>
+              <text x="46" y="128" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">4,000</text>
+              <text x="46" y="178" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">3,000</text>
+
+              <!-- Expected Line (Solar Yellow Dashed) -->
+              <path id="gen-expected-path" d="M 80 68 L 210 60 L 340 64 L 470 54 L 600 58 L 730 52 L 860 56" fill="none" class="stroke-solar-yellow transition-opacity duration-surface-enter" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"></path>
+
+              <!-- Actual Line (Emerald Green Solid) -->
+              <path id="gen-actual-path" d="M 80 72 L 210 66 L 340 76 L 470 74 L 600 88 L 730 82 L 860 80" fill="none" class="stroke-emerald-accent transition-opacity duration-surface-enter" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+              <!-- Interactive Nodes -->
+              <g id="gen-nodes" class="fill-emerald-accent">
+                <circle class="gen-node cursor-pointer" cx="80" cy="72" r="5" data-label="Dec 15" data-actual="4,980 kWh" data-expected="5,040 kWh"></circle>
+                <circle class="gen-node cursor-pointer" cx="210" cy="66" r="5" data-label="Dec 16" data-actual="5,120 kWh" data-expected="5,200 kWh"></circle>
+                <circle class="gen-node cursor-pointer" cx="340" cy="76" r="5" data-label="Dec 17" data-actual="4,910 kWh" data-expected="5,110 kWh"></circle>
+                <circle class="gen-node cursor-pointer" cx="470" cy="74" r="5" data-label="Dec 18" data-actual="4,950 kWh" data-expected="5,320 kWh"></circle>
+                <circle class="gen-node cursor-pointer" cx="600" cy="88" r="5" data-label="Dec 19" data-actual="4,680 kWh" data-expected="5,240 kWh"></circle>
+                <circle class="gen-node cursor-pointer" cx="730" cy="82" r="5" data-label="Dec 20" data-actual="4,760 kWh" data-expected="5,360 kWh"></circle>
+                <circle class="gen-node cursor-pointer" cx="860" cy="80" r="5" data-label="Dec 21" data-actual="4,820 kWh" data-expected="5,280 kWh"></circle>
+              </g>
+
+              <!-- X-Axis Labels -->
+              <g id="gen-x-labels" class="fill-light-on-surface-variant font-mono text-mono-sm">
+                <text x="80" y="234" text-anchor="middle">Dec 15</text>
+                <text x="210" y="234" text-anchor="middle">Dec 16</text>
+                <text x="340" y="234" text-anchor="middle">Dec 17</text>
+                <text x="470" y="234" text-anchor="middle">Dec 18</text>
+                <text x="600" y="234" text-anchor="middle">Dec 19</text>
+                <text x="730" y="234" text-anchor="middle">Dec 20</text>
+                <text x="860" y="234" text-anchor="middle">Dec 21</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 3. ELECTRICAL PERFORMANCE (Voltage, Current, Power Output) -->
+        <section id="electrical" aria-labelledby="elec-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="elec-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Electrical Performance</h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Inverter &amp; DC String Trends (Demo Data)</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Voltage Trend Chart -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Voltage Trend (V)</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">DC bus nominal: 600–640 V</p>
+                </div>
+                <span id="elec-v-readout" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">614 V</span>
+              </div>
+              <svg viewBox="0 0 320 120" class="w-full h-auto" role="img" aria-label="DC voltage trend chart">
+                <line x1="28" y1="20" x2="308" y2="20" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+                <line x1="28" y1="60" x2="308" y2="60" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+                <line x1="28" y1="100" x2="308" y2="100" class="stroke-light-outline-variant" stroke-width="1"></line>
+                <text x="24" y="24" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">650</text>
+                <text x="24" y="64" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">610</text>
+                <path d="M 38 48 L 84 44 L 130 50 L 176 46 L 222 54 L 268 50 L 302 52" fill="none" class="stroke-light-primary" stroke-width="2.5" stroke-linecap="round"></path>
+                <g class="fill-light-primary">
+                  <circle class="elec-node cursor-pointer" cx="38" cy="48" r="4" data-target="elec-v-readout" data-val="622 V"></circle>
+                  <circle class="elec-node cursor-pointer" cx="176" cy="46" r="4" data-target="elec-v-readout" data-val="624 V"></circle>
+                  <circle class="elec-node cursor-pointer" cx="302" cy="52" r="4" data-target="elec-v-readout" data-val="614 V"></circle>
+                </g>
+              </svg>
+            </article>
+
+            <!-- Current Trend Chart -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Current Trend (A)</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">String B3 dip visible Dec 19</p>
+                </div>
+                <span id="elec-a-readout" class="font-mono text-mono-sm text-on-solar-yellow-soft tabular-nums" data-design-text-token="mono-sm">18.4 A</span>
+              </div>
+              <svg viewBox="0 0 320 120" class="w-full h-auto" role="img" aria-label="DC current trend chart">
+                <line x1="28" y1="20" x2="308" y2="20" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+                <line x1="28" y1="60" x2="308" y2="60" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+                <line x1="28" y1="100" x2="308" y2="100" class="stroke-light-outline-variant" stroke-width="1"></line>
+                <text x="24" y="24" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">22</text>
+                <text x="24" y="64" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">18</text>
+                <path d="M 38 42 L 84 40 L 130 48 L 176 46 L 222 68 L 268 62 L 302 58" fill="none" class="stroke-solar-yellow" stroke-width="2.5" stroke-linecap="round"></path>
+                <g class="fill-solar-yellow">
+                  <circle class="elec-node cursor-pointer" cx="38" cy="42" r="4" data-target="elec-a-readout" data-val="19.6 A"></circle>
+                  <circle class="elec-node cursor-pointer" cx="222" cy="68" r="4" data-target="elec-a-readout" data-val="17.2 A"></circle>
+                  <circle class="elec-node cursor-pointer" cx="302" cy="58" r="4" data-target="elec-a-readout" data-val="18.4 A"></circle>
+                </g>
+              </svg>
+            </article>
+
+            <!-- Power Output Chart -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Power Output (kW)</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">AC inverter peak output</p>
+                </div>
+                <span id="elec-kw-readout" class="font-mono text-mono-sm text-risk-low tabular-nums" data-design-text-token="mono-sm">412 kW</span>
+              </div>
+              <svg viewBox="0 0 320 120" class="w-full h-auto" role="img" aria-label="Power output trend chart">
+                <line x1="28" y1="20" x2="308" y2="20" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+                <line x1="28" y1="60" x2="308" y2="60" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+                <line x1="28" y1="100" x2="308" y2="100" class="stroke-light-outline-variant" stroke-width="1"></line>
+                <text x="24" y="24" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">500</text>
+                <text x="24" y="64" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">400</text>
+                <path d="M 38 44 L 84 38 L 130 46 L 176 42 L 222 60 L 268 54 L 302 50" fill="none" class="stroke-emerald-accent" stroke-width="2.5" stroke-linecap="round"></path>
+                <g class="fill-emerald-accent">
+                  <circle class="elec-node cursor-pointer" cx="38" cy="44" r="4" data-target="elec-kw-readout" data-val="428 kW"></circle>
+                  <circle class="elec-node cursor-pointer" cx="222" cy="60" r="4" data-target="elec-kw-readout" data-val="388 kW"></circle>
+                  <circle class="elec-node cursor-pointer" cx="302" cy="50" r="4" data-target="elec-kw-readout" data-val="412 kW"></circle>
+                </g>
+              </svg>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4. TEMPERATURE MONITORING & 5. PERFORMANCE COMPARISON -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Temperature Monitoring (6 cols) -->
+          <section id="temperature" aria-labelledby="temp-heading" class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 id="temp-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Temperature Monitoring</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Panel module temperature vs. ambient air (°C · Demo)</p>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+14.8 °C delta</span>
+            </header>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <span class="flex items-center gap-1.5 font-body text-label-sm text-light-on-surface-variant"><span class="w-3 h-0.5 bg-solar-yellow inline-block"></span>Panel Temp (°C)</span>
+                <span class="flex items-center gap-1.5 font-body text-label-sm text-light-on-surface-variant"><span class="w-3 h-0.5 border-t-2 border-dashed border-light-outline inline-block"></span>Ambient Air (°C)</span>
+              </div>
+              <span id="temp-readout" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Dec 21: 46.2 °C / 31.4 °C</span>
+            </div>
+
+            <svg viewBox="0 0 460 190" class="w-full h-auto" role="img" aria-label="Panel temperature versus ambient temperature trend chart">
+              <line x1="40" y1="20" x2="444" y2="20" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+              <line x1="40" y1="65" x2="444" y2="65" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+              <line x1="40" y1="110" x2="444" y2="110" class="stroke-light-outline-variant" stroke-width="1" stroke-dasharray="2 3"></line>
+              <line x1="40" y1="155" x2="444" y2="155" class="stroke-light-outline-variant" stroke-width="1"></line>
+
+              <text x="34" y="24" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">60°</text>
+              <text x="34" y="69" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">45°</text>
+              <text x="34" y="114" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">30°</text>
+              <text x="34" y="159" text-anchor="end" class="fill-light-on-surface-variant font-mono text-mono-sm">15°</text>
+
+              <!-- Ambient Temperature (Dashed Slate) -->
+              <path d="M 58 112 L 122 108 L 186 110 L 250 104 L 314 106 L 378 102 L 432 106" fill="none" class="stroke-light-outline" stroke-width="2" stroke-dasharray="5 4"></path>
+              <!-- Panel Temperature (Solid Solar Yellow) -->
+              <path d="M 58 72 L 122 68 L 186 70 L 250 58 L 314 62 L 378 56 L 432 61" fill="none" class="stroke-solar-yellow" stroke-width="3" stroke-linecap="round"></path>
+
+              <g class="fill-solar-yellow">
+                <circle class="temp-node cursor-pointer" cx="58" cy="72" r="4.5" data-info="Dec 15: 42.4 °C / 28.8 °C"></circle>
+                <circle class="temp-node cursor-pointer" cx="250" cy="58" r="4.5" data-info="Dec 18: 47.6 °C / 32.1 °C"></circle>
+                <circle class="temp-node cursor-pointer" cx="378" cy="56" r="4.5" data-info="Dec 20: 48.1 °C / 32.6 °C"></circle>
+                <circle class="temp-node cursor-pointer" cx="432" cy="61" r="4.5" data-info="Dec 21: 46.2 °C / 31.4 °C"></circle>
+              </g>
+
+              <text x="58" y="176" text-anchor="middle" class="fill-light-on-surface-variant font-mono text-mono-sm">Dec 15</text>
+              <text x="186" y="176" text-anchor="middle" class="fill-light-on-surface-variant font-mono text-mono-sm">Dec 17</text>
+              <text x="314" y="176" text-anchor="middle" class="fill-light-on-surface-variant font-mono text-mono-sm">Dec 19</text>
+              <text x="432" y="176" text-anchor="middle" class="fill-light-on-surface-variant font-mono text-mono-sm">Dec 21</text>
+            </svg>
+          </section>
+
+          <!-- Performance Comparison (6 cols) -->
+          <section id="comparison" aria-labelledby="comp-heading" class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 id="comp-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Period-over-Period Comparison</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Current 7-day window vs. previous 7-day baseline (Demo)</p>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Improvement / Decline</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Comparison Row 1 -->
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total Energy Output</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-risk-low-bg text-risk-low font-body text-label-sm tabular-nums" data-design-text-token="label-sm">+3.8% Improved</span>
+                </div>
+                <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                  <span>Current: 33,420 kWh</span>
+                  <span>Previous: 32,195 kWh</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full bg-emerald-accent rounded-full" style="width: 86%;"></div>
+                </div>
+              </div>
+
+              <!-- Comparison Row 2 -->
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Average Conversion Efficiency</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium font-body text-label-sm tabular-nums" data-design-text-token="label-sm">-2.1% Decline</span>
+                </div>
+                <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                  <span>Current: 84.6%</span>
+                  <span>Previous: 86.7%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full bg-solar-yellow rounded-full" style="width: 78%;"></div>
+                </div>
+              </div>
+
+              <!-- Comparison Row 3 -->
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">String B3 Relative Balance</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-risk-high-bg text-risk-high font-body text-label-sm tabular-nums" data-design-text-token="label-sm">-6.4% Decline</span>
+                </div>
+                <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                  <span>Current: 93.6%</span>
+                  <span>Previous: 100.0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full bg-risk-high rounded-full" style="width: 68%;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Notification popover
+      const notifBtn = document.getElementById('pa-notif-btn');
+      const notifPopover = document.getElementById('pa-notif-popover');
+      if (notifBtn && notifPopover) {
+        notifBtn.addEventListener('click', function () {
+          notifPopover.hidden = !notifPopover.hidden;
+        });
+      }
+
+      // Plant selector with loading state
+      const plantSel = document.getElementById('pa-plant-selector');
+      const loadingEl = document.getElementById('pa-loading');
+      const effRing = document.getElementById('pa-eff-ring');
+      const plantProfiles = {
+        mojave: { energy: '33,420 kWh', eff: '84.6%', effPct: 84.6, temp: '46.2 °C', change: '-2.4%', badge: 'Drift', badgeCls: 'bg-risk-medium-bg text-risk-medium' },
+        sonora: { energy: '37,180 kWh', eff: '91.2%', effPct: 91.2, temp: '41.8 °C', change: '+1.9%', badge: 'Improved', badgeCls: 'bg-risk-low-bg text-risk-low' },
+        atacama: { energy: '27,640 kWh', eff: '76.4%', effPct: 76.4, temp: '51.5 °C', change: '-5.8%', badge: 'Decline', badgeCls: 'bg-risk-high-bg text-risk-high' }
+      };
+
+      if (plantSel) {
+        plantSel.addEventListener('change', function () {
+          const p = plantProfiles[plantSel.value];
+          if (!p) return;
+          if (loadingEl) loadingEl.hidden = false;
+          setTimeout(function () {
+            if (loadingEl) loadingEl.hidden = true;
+            document.getElementById('pa-kpi-energy').textContent = p.energy;
+            document.getElementById('pa-kpi-eff').textContent = p.eff;
+            document.getElementById('pa-kpi-temp').textContent = p.temp;
+            document.getElementById('pa-kpi-change').textContent = p.change;
+            const b = document.getElementById('pa-kpi-change-badge');
+            if (b) {
+              b.className = 'px-2.5 py-0.5 rounded-full font-body text-label-sm ' + p.badgeCls;
+              b.textContent = p.badge;
+            }
+            if (effRing) {
+              effRing.style.strokeDashoffset = (138.2 * (1 - p.effPct / 100)).toFixed(1);
+            }
+          }, 280);
+        });
+      }
+
+      // Window preset buttons (7D / 14D / 30D / 90D)
+      document.querySelectorAll('.pa-window-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.pa-window-btn').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('text-light-on-surface-variant');
+          });
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('text-light-on-surface-variant');
+        });
+      });
+
+      // Daily / Weekly / Monthly granularity chart switch
+      const actualPath = document.getElementById('gen-actual-path');
+      const expectedPath = document.getElementById('gen-expected-path');
+      const granData = {
+        daily: {
+          actual: 'M 80 72 L 210 66 L 340 76 L 470 74 L 600 88 L 730 82 L 860 80',
+          expected: 'M 80 68 L 210 60 L 340 64 L 470 54 L 600 58 L 730 52 L 860 56'
+        },
+        weekly: {
+          actual: 'M 80 82 L 210 74 L 340 68 L 470 78 L 600 72 L 730 80 L 860 76',
+          expected: 'M 80 74 L 210 68 L 340 62 L 470 64 L 600 58 L 730 56 L 860 54'
+        },
+        monthly: {
+          actual: 'M 80 94 L 210 84 L 340 76 L 470 70 L 600 78 L 730 74 L 860 72',
+          expected: 'M 80 86 L 210 78 L 340 70 L 470 64 L 600 62 L 730 58 L 860 56'
+        }
+      };
+
+      document.querySelectorAll('.pa-gran-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.pa-gran-btn').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('text-light-on-surface-variant');
+          });
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('text-light-on-surface-variant');
+          const g = btn.getAttribute('data-gran');
+          if (granData[g] && actualPath && expectedPath) {
+            actualPath.style.opacity = '0.35';
+            expectedPath.style.opacity = '0.35';
+            setTimeout(function () {
+              actualPath.setAttribute('d', granData[g].actual);
+              expectedPath.setAttribute('d', granData[g].expected);
+              actualPath.style.opacity = '1';
+              expectedPath.style.opacity = '1';
+            }, 130);
+          }
+        });
+      });
+
+      // Series visibility toggles
+      const toggleActual = document.getElementById('toggle-actual-series');
+      const toggleExpected = document.getElementById('toggle-expected-series');
+      if (toggleActual && actualPath) {
+        toggleActual.addEventListener('click', function () {
+          const on = toggleActual.getAttribute('aria-pressed') === 'true';
+          toggleActual.setAttribute('aria-pressed', String(!on));
+          actualPath.style.opacity = on ? '0.15' : '1';
+        });
+      }
+      if (toggleExpected && expectedPath) {
+        toggleExpected.addEventListener('click', function () {
+          const on = toggleExpected.getAttribute('aria-pressed') === 'true';
+          toggleExpected.setAttribute('aria-pressed', String(!on));
+          expectedPath.style.opacity = on ? '0.15' : '1';
+        });
+      }
+
+      // Generation chart tooltip
+      const genTooltip = document.getElementById('gen-tooltip');
+      const genLabel = document.getElementById('gen-tt-label');
+      const genActual = document.getElementById('gen-tt-actual');
+      const genExpected = document.getElementById('gen-tt-expected');
+      document.querySelectorAll('.gen-node').forEach(function (node) {
+        node.setAttribute('tabindex', '0');
+        function show() {
+          if (!genTooltip) return;
+          genLabel.textContent = node.getAttribute('data-label') + ' (Demo)';
+          genActual.textContent = 'Actual: ' + node.getAttribute('data-actual');
+          genExpected.textContent = 'Expected: ' + node.getAttribute('data-expected');
+          const cx = parseFloat(node.getAttribute('cx'));
+          const cy = parseFloat(node.getAttribute('cy'));
+          genTooltip.style.left = Math.min(Math.max((cx / 920) * 100, 10), 76) + '%';
+          genTooltip.style.top = Math.max((cy / 250) * 100 - 24, 4) + '%';
+          genTooltip.hidden = false;
+        }
+        node.addEventListener('mouseenter', show);
+        node.addEventListener('focus', show);
+        node.addEventListener('mouseleave', function () { if (genTooltip) genTooltip.hidden = true; });
+        node.addEventListener('blur', function () { if (genTooltip) genTooltip.hidden = true; });
+      });
+
+      // Electrical & Temperature node readouts
+      document.querySelectorAll('.elec-node').forEach(function (node) {
+        node.addEventListener('mouseenter', function () {
+          const target = document.getElementById(node.getAttribute('data-target'));
+          if (target) target.textContent = node.getAttribute('data-val');
+        });
+      });
+      const tempReadout = document.getElementById('temp-readout');
+      document.querySelectorAll('.temp-node').forEach(function (node) {
+        node.addEventListener('mouseenter', function () {
+          if (tempReadout) tempReadout.textContent = node.getAttribute('data-info');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

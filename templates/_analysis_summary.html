@@ -1,0 +1,88 @@
+<section aria-labelledby="backend-analysis-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+    <div>
+      <h2 id="backend-analysis-heading" class="font-headline text-headline-md text-light-on-surface">Current CSV Analysis</h2>
+      <p class="font-body text-body-sm text-light-on-surface-variant">
+        Local backend result for <span class="font-mono">{{ analysis.source_name }}</span>
+      </p>
+    </div>
+    <span class="px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">
+      {{ "DEMO CSV" if analysis.is_demo else "UPLOADED CSV" }} · LOCAL ONLY
+    </span>
+  </div>
+
+  {% if analysis.validation.is_valid %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+      <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm">
+        <p class="font-body text-label-sm text-light-on-surface-variant">Validated records</p>
+        <p class="font-headline text-headline-md text-light-on-surface">{{ analysis.validation.record_count }}</p>
+      </div>
+      <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm">
+        <p class="font-body text-label-sm text-light-on-surface-variant">Average input power</p>
+        <p class="font-headline text-headline-md text-light-on-surface">
+          {{ analysis.performance.average_power if analysis.performance.average_power is not none else "Not available" }}
+        </p>
+      </div>
+      <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm">
+        <p class="font-body text-label-sm text-light-on-surface-variant">Trend estimate</p>
+        <p class="font-headline text-headline-md text-light-on-surface">
+          {{ analysis.prediction.trend|title }}{% if not analysis.prediction.success %} · no forecast{% endif %}
+        </p>
+      </div>
+      <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm">
+        <p class="font-body text-label-sm text-light-on-surface-variant">Rule-based risk</p>
+        <p class="font-headline text-headline-md text-light-on-surface">
+          {{ analysis.risk.risk_level }}{% if analysis.risk.risk_score is not none %} · {{ analysis.risk.risk_score }}/100{% endif %}
+        </p>
+      </div>
+    </div>
+
+    <p class="font-body text-body-sm text-light-on-surface-variant">
+      {{ analysis.prediction.method }}. This baseline is not validated, does not account for future weather, and is not a confirmed fault diagnosis. No live sensors or AWS services are connected.
+    </p>
+
+    {% if analysis.prediction.warnings or analysis.validation.warnings %}
+      <div class="rounded border border-solar-yellow bg-solar-yellow-soft p-gutter-sm">
+        <p class="font-body text-label-lg text-on-solar-yellow-soft">Data and forecast notes</p>
+        <ul class="list-disc pl-5 font-body text-body-sm text-on-solar-yellow-soft">
+          {% for warning in analysis.validation.warnings + analysis.prediction.warnings %}
+            <li>{{ warning }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+      <div>
+        <h3 class="font-title text-title-md text-light-on-surface">Backend recommendations</h3>
+        <ul class="list-disc pl-5 font-body text-body-sm text-light-on-surface-variant">
+          {% for item in analysis.recommendations %}
+            <li>{{ item.priority }}: {{ item.title }} — {{ item.suggested_action }}</li>
+          {% else %}
+            <li>No recommendations are available.</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-title text-title-md text-light-on-surface">Generated alert preview</h3>
+        {% for alert in analysis.alerts %}
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            {{ alert.title }} · {{ alert.status|title }} · local preview only; nothing was sent.
+          </p>
+        {% else %}
+          <p class="font-body text-body-sm text-light-on-surface-variant">No alert preview is available.</p>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="rounded border border-risk-high bg-risk-high-bg p-gutter-md">
+      <p class="font-body text-label-lg text-risk-high">CSV validation failed</p>
+      <ul class="list-disc pl-5 font-body text-body-sm text-risk-high">
+        {% for error in analysis.validation.errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+      <a href="{{ url_for('data_management') }}" class="font-body text-label-lg text-light-primary underline">Open Data Management</a>
+    </div>
+  {% endif %}
+</section>

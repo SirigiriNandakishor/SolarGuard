@@ -1,0 +1,874 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarGuard — Data Management (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-bg': '#0F1E36',
+        'sidebar-surface': '#1B2E4B',
+        'sidebar-text': '#F8FAFC',
+        'sidebar-muted': '#94A3B8',
+        'solar-yellow': '#F59E0B',
+        'solar-yellow-soft': '#FEF3C7',
+        'on-solar-yellow-soft': '#78350F',
+        'emerald-accent': '#10B981',
+        'emerald-soft': '#D1FAE5',
+        'on-emerald-soft': '#065F46',
+        'risk-low': '#047857',
+        'risk-low-bg': '#ECFDF5',
+        'risk-medium': '#92400E',
+        'risk-medium-bg': '#FFFBEB',
+        'risk-high': '#B91C1C',
+        'risk-high-bg': '#FEF2F2',
+        'light-primary': '#0F1E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2E8F0',
+        'light-on-primary-container': '#0F1E36',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#065F46',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F4F6F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EFF3F8',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F1E36',
+        'light-inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-enter {
+      animation: fadeSlideUp 320ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-enter {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Dark Navy Sidebar (Shared Shell) -->
+    <aside class="hidden md:flex w-[248px] shrink-0 bg-sidebar-bg text-sidebar-text min-h-[1024px] flex-col justify-between border-r border-sidebar-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- SolarGuard Logo & Branding -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-9 h-9 rounded bg-sidebar-surface flex items-center justify-center shrink-0 border border-light-outline">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" class="fill-solar-yellow"></circle>
+              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" class="stroke-solar-yellow" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M12 17.5c3.04 0 5.5-2.46 5.5-5.5" class="stroke-emerald-accent" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-sidebar-text" data-design-text-token="headline-md">SolarGuard</span>
+            <span class="font-body text-label-sm text-sidebar-muted" data-design-text-token="label-sm">Predictive Ops</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="{{ url_for('dashboard') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">Overview</span>
+          </a>
+          <a href="{{ url_for('performance') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="body-md">Performance Monitoring</span>
+          </a>
+          <a href="{{ url_for('predictions') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="body-md">Predictions</span>
+          </a>
+          <a href="{{ url_for('risk_analysis') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">troubleshoot</span>
+            <span data-design-text-token="body-md">Diagnostics</span>
+          </a>
+          <a href="{{ url_for('recommendations') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">build_circle</span>
+            <span data-design-text-token="body-md">Recommendations</span>
+          </a>
+          <a href="{{ url_for('alerts') }}" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="body-md">Alert History</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-4 h-4 px-1.5 rounded-full bg-solar-yellow text-light-primary font-body text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+          <a href="#csv-upload-section" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded bg-sidebar-surface text-sidebar-text font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-solar-yellow text-[20px]" aria-hidden="true">database</span>
+            <span data-design-text-token="label-lg">Data Management</span>
+          </a>
+          <a href="{{ url_for('settings') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-sidebar-muted hover:bg-sidebar-surface hover:text-sidebar-text font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Demo Environment Notice in Sidebar Footer -->
+      <div class="p-gutter-md border-t border-sidebar-surface">
+        <div class="rounded bg-sidebar-surface p-gutter-sm flex flex-col gap-1">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-solar-yellow text-[16px]" aria-hidden="true">science</span>
+            <span class="font-body text-label-sm text-sidebar-text uppercase" data-design-text-token="label-sm">DEMO ENVIRONMENT</span>
+          </div>
+          <p class="font-body text-body-sm text-sidebar-muted" data-design-text-token="body-sm">
+            Simulated CSV dataset active. No live hardware sensors connected.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header (Shared Shell) -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md sticky top-0 z-20">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex flex-col">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Data Management</h1>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">
+                  <span data-design-text-token="label-sm">Demo Data</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Upload, validate, organise and manage solar performance datasets.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <label for="dm-plant-selector" class="font-body text-label-sm text-light-on-surface-variant sr-only">Select Solar Plant</label>
+              <select id="dm-plant-selector" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg py-1.5 pl-3 pr-8 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="mojave">Mojave Ridge Array — Plant A (Demo)</option>
+                <option value="sonora">Sonora Valley Site — Plant B (Demo)</option>
+                <option value="atacama">Atacama North — Plant C (Demo)</option>
+              </select>
+            </div>
+
+            <div class="relative">
+              <button id="dm-notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open 3 unread notifications" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              </button>
+              <span aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-solar-yellow text-light-primary font-body text-label-sm tabular-nums">3</span>
+              <div id="dm-notif-popover" hidden class="absolute right-0 mt-2 w-80 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-md z-30 flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Demo Alerts</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">DEMO DATA</span>
+                </div>
+                <ul class="flex flex-col gap-2 text-body-sm">
+                  <li class="flex items-start justify-between gap-2">
+                    <span class="text-light-on-surface">Demo CSV batch validated (96.4%)</span>
+                    <span class="shrink-0 px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low text-label-sm">Demo</span>
+                  </li>
+                  <li class="flex items-start justify-between gap-2">
+                    <span class="text-light-on-surface">3 optional irradiance values blank</span>
+                    <span class="shrink-0 px-2 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium text-label-sm">Warn</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+              <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-lg" aria-hidden="true">ER</div>
+              <div class="flex flex-col">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Elena Rostova</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Plant Ops Lead</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-section">
+        {% include "_analysis_summary.html" %}
+
+        <!-- Demo Disclaimer Banner -->
+        <div role="note" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm shadow-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-solar-yellow-soft text-[20px]" aria-hidden="true">info</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              <strong class="font-semibold text-light-on-surface">Frontend Demonstration Only:</strong> Example records are simulated demo data. File selection runs client-side preview checks only—no AWS S3 upload, permanent storage, or live sensor connection is active.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">DEMO DATA · DEC 21, 2026</span>
+        </div>
+
+        <!-- 1. DATASET OVERVIEW CARDS -->
+        <section aria-labelledby="dm-overview-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="dm-overview-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Dataset Overview</h2>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Illustrative Summary (Demo Data)</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total Datasets</h3>
+                <span class="w-8 h-8 rounded bg-light-surface-container flex items-center justify-center text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+                </span>
+              </header>
+              <p class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">4</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Demo CSV datasets</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total Records</h3>
+                <span class="w-8 h-8 rounded bg-light-surface-container flex items-center justify-center text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_rows</span>
+                </span>
+              </header>
+              <p class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">14,820</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Simulated reading rows</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Last Upload</h3>
+                <span class="w-8 h-8 rounded bg-solar-yellow-soft flex items-center justify-center text-on-solar-yellow-soft shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                </span>
+              </header>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">Dec 21, 2026</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Demo sample loaded</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-enter h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Data Quality Score</h3>
+                <span class="w-8 h-8 rounded bg-risk-low-bg flex items-center justify-center text-risk-low shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+                </span>
+              </header>
+              <p class="font-headline text-display-lg text-risk-low tabular-nums" data-design-text-token="display-lg">96.4%</p>
+              <p class="font-body text-label-sm text-risk-low" data-design-text-token="label-sm">Illustrative validation score</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. CSV UPLOAD SECTION + REQUIRED CSV FORMAT -->
+        <div id="csv-upload-section" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Prominent Drag-and-Drop CSV Upload (7 cols) -->
+          <section aria-labelledby="dm-upload-heading" class="lg:col-span-7 card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 id="dm-upload-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">CSV Dataset Upload</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Upload a CSV for validation and local backend analysis. Files up to 10 MB are accepted.</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">Local Storage · No AWS</span>
+            </div>
+
+            <div id="dm-dropzone" class="rounded-md border-2 border-dashed border-light-outline bg-light-surface-container-low p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm transition-colors duration-state-change">
+              <div class="w-12 h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-primary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">upload_file</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <p class="font-title text-title-md text-light-on-surface">Drag and drop your CSV file here</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Accepted file format: <span class="font-mono text-mono-sm text-light-on-surface">.csv</span> · Validated on this server</p>
+              </div>
+              <input id="dm-file-input" type="file" accept=".csv,text/csv" class="sr-only">
+              <button id="dm-upload-btn" type="button" class="mt-1 inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder</span>
+                <span>Upload CSV</span>
+              </button>
+            </div>
+
+            <!-- Selected File & Progress Status -->
+            <div id="dm-file-status-box" class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">description</span>
+                  <div class="flex flex-col min-w-0">
+                    <span id="dm-selected-name" class="font-mono text-mono-sm text-light-on-surface truncate">No file selected (sample: mojave_dec21_demo.csv)</span>
+                    <span id="dm-selected-size" class="font-body text-label-sm text-light-on-surface-variant tabular-nums">Size: —</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button id="dm-remove-file" type="button" hidden class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-risk-high font-body text-label-sm hover:bg-risk-high-bg">Remove Selected File</button>
+                  <button id="dm-reset-data" type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm hover:bg-light-surface-container">Use Demo CSV</button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-label-sm">
+                  <span class="text-light-on-surface-variant">Local Inspection Progress</span>
+                  <span id="dm-progress-label" class="font-mono text-mono-sm text-light-on-surface tabular-nums">0% (Idle)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div id="dm-progress-bar" class="h-full bg-solar-yellow transition-all duration-300" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-light-outline-variant">
+                <span class="font-body text-label-sm text-light-on-surface-variant">Validation Status:</span>
+                <span id="dm-upload-val-status" class="px-2 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">Select a CSV to upload for local validation.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Required CSV Format + Example CSV Preview (5 cols) -->
+          <section aria-labelledby="dm-format-heading" class="lg:col-span-5 card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div>
+              <h2 id="dm-format-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Required CSV Format</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Expected schema for solar performance CSV files</p>
+            </div>
+
+            <div class="overflow-x-auto rounded border border-light-outline-variant">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-2.5 py-2 font-body text-label-sm text-light-on-surface-variant uppercase">Column</th>
+                    <th class="px-2.5 py-2 font-body text-label-sm text-light-on-surface-variant uppercase">Description</th>
+                    <th class="px-2.5 py-2 font-body text-label-sm text-light-on-surface-variant uppercase">Required</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+                  <tr><td class="px-2.5 py-1.5 font-mono text-mono-sm text-light-on-surface">timestamp</td><td class="px-2.5 py-1.5 text-light-on-surface-variant">Date and time of reading</td><td class="px-2.5 py-1.5 text-risk-high font-semibold">Yes</td></tr>
+                  <tr><td class="px-2.5 py-1.5 font-mono text-mono-sm text-light-on-surface">temperature</td><td class="px-2.5 py-1.5 text-light-on-surface-variant">Panel temperature in Celsius</td><td class="px-2.5 py-1.5 text-risk-high font-semibold">Yes</td></tr>
+                  <tr><td class="px-2.5 py-1.5 font-mono text-mono-sm text-light-on-surface">voltage</td><td class="px-2.5 py-1.5 text-light-on-surface-variant">Voltage in volts</td><td class="px-2.5 py-1.5 text-risk-high font-semibold">Yes</td></tr>
+                  <tr><td class="px-2.5 py-1.5 font-mono text-mono-sm text-light-on-surface">current</td><td class="px-2.5 py-1.5 text-light-on-surface-variant">Current in amperes</td><td class="px-2.5 py-1.5 text-risk-high font-semibold">Yes</td></tr>
+                  <tr><td class="px-2.5 py-1.5 font-mono text-mono-sm text-light-on-surface">power</td><td class="px-2.5 py-1.5 text-light-on-surface-variant">Power in watts</td><td class="px-2.5 py-1.5 text-risk-high font-semibold">Yes</td></tr>
+                  <tr><td class="px-2.5 py-1.5 font-mono text-mono-sm text-light-on-surface">irradiance</td><td class="px-2.5 py-1.5 text-light-on-surface-variant">Solar irradiance in W/m²</td><td class="px-2.5 py-1.5 text-light-on-surface-variant">Optional</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant">Example CSV Preview (Demo Data)</span>
+              <pre class="rounded bg-sidebar-bg text-sidebar-text font-mono text-mono-sm p-gutter-sm overflow-x-auto leading-relaxed">timestamp,temperature,voltage,current,power,irradiance
+2026-12-21T12:00:00Z,44.2,614.1,18.4,11299.4,842
+2026-12-21T12:15:00Z,45.0,613.8,18.1,11109.8,836</pre>
+            </div>
+          </section>
+        </div>
+
+        <!-- 3. DATA VALIDATION PANEL + STORAGE INFORMATION -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Data Validation Panel (8 cols) -->
+          <section aria-labelledby="dm-validation-heading" class="lg:col-span-8 card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 id="dm-validation-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Data Validation Checks</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Illustrative quality checks across demo datasets (Demo Data)</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">6 Rule Checks</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface">Missing required columns</span>
+                  <span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low font-body text-label-sm">Passed</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">All 5 required columns present in active demo dataset.</p>
+              </div>
+
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface">Missing values</span>
+                  <span class="px-2 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium font-body text-label-sm">Warning</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">3 optional irradiance cells blank in Dec 20 demo rows.</p>
+              </div>
+
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface">Invalid numerical values</span>
+                  <span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low font-body text-label-sm">Passed</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Voltage, current, power, and temperature parse as floats.</p>
+              </div>
+
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface">Duplicate timestamps</span>
+                  <span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low font-body text-label-sm">Passed</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Zero duplicate ISO-8601 timestamps found in primary batch.</p>
+              </div>
+
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface">Invalid timestamp formats</span>
+                  <span class="px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high font-body text-label-sm">Failed</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Flagged in archived test batch (DS-2026-002: 4 malformed rows).</p>
+              </div>
+
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-md text-light-on-surface">Empty datasets</span>
+                  <span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low font-body text-label-sm">Passed</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Non-zero data rows confirmed prior to preview.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Storage Information Card (4 cols) -->
+          <aside aria-labelledby="dm-storage-heading" class="lg:col-span-4 card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 id="dm-storage-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Storage Information</h2>
+              <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">cloud_queue</span>
+            </div>
+
+            <dl class="flex flex-col gap-gutter-sm font-body text-body-sm">
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <dt class="font-semibold text-light-on-surface">Local Storage</dt>
+                  <span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low text-label-sm">Active (Demo)</span>
+                </div>
+                <dd class="text-light-on-surface-variant">In-browser demonstration state only; cleared on reload.</dd>
+              </div>
+
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <dt class="font-semibold text-light-on-surface">AWS S3</dt>
+                  <span class="px-2 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft text-label-sm">Planned / Configured</span>
+                </div>
+                <dd class="text-light-on-surface-variant">Target raw CSV bucket; not actively connected in this demo.</dd>
+              </div>
+
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <dt class="font-semibold text-light-on-surface">DynamoDB</dt>
+                  <span class="px-2 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft text-label-sm">Planned / Configured</span>
+                </div>
+                <dd class="text-light-on-surface-variant">Target metadata &amp; alert index; no live persistence active.</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <!-- 4. DATASET HISTORY + DATASET DETAILS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Dataset History Table (8 cols) -->
+          <section aria-labelledby="dm-history-heading" class="lg:col-span-8 card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 id="dm-history-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Dataset History (Demo Data)</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Click Details to inspect dataset metadata and quality notes</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="dm-ds-search" class="sr-only">Search datasets</label>
+                <input id="dm-ds-search" type="search" placeholder="Search file name..." class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-1.5 w-44">
+                <label for="dm-ds-filter" class="sr-only">Filter validation status</label>
+                <select id="dm-ds-filter" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm py-1.5 px-3">
+                  <option value="all">Status: All</option>
+                  <option value="passed">Passed</option>
+                  <option value="warning">Warning</option>
+                  <option value="failed">Failed</option>
+                </select>
+              </div>
+            </div>
+
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded border border-light-outline-variant">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-gutter-sm py-2 font-body text-label-sm text-light-on-surface-variant uppercase">Dataset ID</th>
+                    <th class="px-gutter-sm py-2 font-body text-label-sm text-light-on-surface-variant uppercase">File Name</th>
+                    <th class="px-gutter-sm py-2 font-body text-label-sm text-light-on-surface-variant uppercase">Upload Date</th>
+                    <th class="px-gutter-sm py-2 font-body text-label-sm text-light-on-surface-variant uppercase">Records</th>
+                    <th class="px-gutter-sm py-2 font-body text-label-sm text-light-on-surface-variant uppercase">Validation</th>
+                    <th class="px-gutter-sm py-2 font-body text-label-sm text-light-on-surface-variant uppercase">Processing</th>
+                    <th class="px-gutter-sm py-2 font-body text-label-sm text-light-on-surface-variant uppercase">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+                  <tr class="dm-ds-row hover:bg-light-surface-container-low" data-ds="DS-2026-004" data-status="passed">
+                    <td class="px-gutter-sm py-2 font-mono text-mono-sm text-light-on-surface">DS-2026-004</td>
+                    <td class="px-gutter-sm py-2 font-mono text-mono-sm text-light-on-surface-variant">mojave_dec21_demo.csv</td>
+                    <td class="px-gutter-sm py-2 text-light-on-surface-variant tabular-nums">Dec 21, 2026</td>
+                    <td class="px-gutter-sm py-2 tabular-nums">4,320</td>
+                    <td class="px-gutter-sm py-2"><span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low text-label-sm">Passed</span></td>
+                    <td class="px-gutter-sm py-2 text-light-on-surface-variant">Demo Ready</td>
+                    <td class="px-gutter-sm py-2"><button type="button" class="dm-ds-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container" data-ds="DS-2026-004">Details</button></td>
+                  </tr>
+                  <tr class="dm-ds-row hover:bg-light-surface-container-low" data-ds="DS-2026-003" data-status="warning">
+                    <td class="px-gutter-sm py-2 font-mono text-mono-sm text-light-on-surface">DS-2026-003</td>
+                    <td class="px-gutter-sm py-2 font-mono text-mono-sm text-light-on-surface-variant">sonora_dec20_demo.csv</td>
+                    <td class="px-gutter-sm py-2 text-light-on-surface-variant tabular-nums">Dec 20, 2026</td>
+                    <td class="px-gutter-sm py-2 tabular-nums">3,840</td>
+                    <td class="px-gutter-sm py-2"><span class="px-2 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium text-label-sm">Warning</span></td>
+                    <td class="px-gutter-sm py-2 text-light-on-surface-variant">Demo Ready</td>
+                    <td class="px-gutter-sm py-2"><button type="button" class="dm-ds-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container" data-ds="DS-2026-003">Details</button></td>
+                  </tr>
+                  <tr class="dm-ds-row hover:bg-light-surface-container-low" data-ds="DS-2026-002" data-status="failed">
+                    <td class="px-gutter-sm py-2 font-mono text-mono-sm text-light-on-surface">DS-2026-002</td>
+                    <td class="px-gutter-sm py-2 font-mono text-mono-sm text-light-on-surface-variant">test_malformed_sample.csv</td>
+                    <td class="px-gutter-sm py-2 text-light-on-surface-variant tabular-nums">Dec 18, 2026</td>
+                    <td class="px-gutter-sm py-2 tabular-nums">180</td>
+                    <td class="px-gutter-sm py-2"><span class="px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high text-label-sm">Failed</span></td>
+                    <td class="px-gutter-sm py-2 text-risk-high">Halted (Demo)</td>
+                    <td class="px-gutter-sm py-2"><button type="button" class="dm-ds-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container" data-ds="DS-2026-002">Details</button></td>
+                  </tr>
+                  <tr class="dm-ds-row hover:bg-light-surface-container-low" data-ds="DS-2026-001" data-status="passed">
+                    <td class="px-gutter-sm py-2 font-mono text-mono-sm text-light-on-surface">DS-2026-001</td>
+                    <td class="px-gutter-sm py-2 font-mono text-mono-sm text-light-on-surface-variant">atacama_baseline_demo.csv</td>
+                    <td class="px-gutter-sm py-2 text-light-on-surface-variant tabular-nums">Dec 15, 2026</td>
+                    <td class="px-gutter-sm py-2 tabular-nums">6,480</td>
+                    <td class="px-gutter-sm py-2"><span class="px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low text-label-sm">Passed</span></td>
+                    <td class="px-gutter-sm py-2 text-light-on-surface-variant">Demo Ready</td>
+                    <td class="px-gutter-sm py-2"><button type="button" class="dm-ds-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-label-sm hover:bg-light-surface-container" data-ds="DS-2026-001">Details</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Dataset Details Panel (4 cols) -->
+          <section aria-labelledby="dm-details-heading" class="lg:col-span-4 card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+              <h2 id="dm-details-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Dataset Details</h2>
+              <span id="ds-det-id" class="font-mono text-mono-sm text-light-on-surface-variant">DS-2026-004</span>
+            </div>
+            <div class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+              <p><strong class="font-semibold text-light-on-surface">File:</strong> <span id="ds-det-file" class="font-mono text-mono-sm">mojave_dec21_demo.csv</span></p>
+              <p><strong class="font-semibold text-light-on-surface">Columns:</strong> <span id="ds-det-cols">6 / 6 schema columns present</span></p>
+              <p><strong class="font-semibold text-light-on-surface">Record count:</strong> <span id="ds-det-rows" class="tabular-nums">4,320 rows (Demo Data)</span></p>
+              <p><strong class="font-semibold text-light-on-surface">Validation:</strong> <span id="ds-det-val">Passed (0 errors, 0 warnings)</span></p>
+              <p><strong class="font-semibold text-light-on-surface">Processing:</strong> <span id="ds-det-proc">Demo Ready (Client-side sample)</span></p>
+              <p class="rounded bg-light-surface-container-low p-2 text-pretty"><strong class="font-semibold text-light-on-surface">Quality observations:</strong> <span id="ds-det-obs">Continuous 15-minute intervals with clean numeric ranges.</span></p>
+            </div>
+          </section>
+        </div>
+
+        <!-- 5. DATA PREVIEW TABLE (Search + Pagination) -->
+        <section aria-labelledby="dm-preview-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 id="dm-preview-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Data Preview (Sample Solar Readings — Demo Data)</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Showing illustrative rows from mojave_dec21_demo.csv · 6 columns · Demo values only</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <label for="dm-preview-search" class="sr-only">Search preview rows</label>
+              <input id="dm-preview-search" type="search" placeholder="Filter by timestamp or value..." class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-1.5 w-56">
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-2 font-body text-label-sm text-light-on-surface-variant uppercase">timestamp</th>
+                  <th class="px-gutter-md py-2 font-body text-label-sm text-light-on-surface-variant uppercase">temperature (°C)</th>
+                  <th class="px-gutter-md py-2 font-body text-label-sm text-light-on-surface-variant uppercase">voltage (V)</th>
+                  <th class="px-gutter-md py-2 font-body text-label-sm text-light-on-surface-variant uppercase">current (A)</th>
+                  <th class="px-gutter-md py-2 font-body text-label-sm text-light-on-surface-variant uppercase">power (W)</th>
+                  <th class="px-gutter-md py-2 font-body text-label-sm text-light-on-surface-variant uppercase">irradiance (W/m²)</th>
+                </tr>
+              </thead>
+              <tbody id="dm-preview-tbody" class="divide-y divide-light-outline-variant font-mono text-mono-sm tabular-nums"></tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="dm-page-info" class="font-body text-label-sm text-light-on-surface-variant tabular-nums">Page 1 of 2 (Demo Data)</span>
+            <div class="flex items-center gap-2">
+              <button id="dm-prev-page" type="button" class="px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-sm hover:bg-light-surface-container disabled:opacity-40">Previous</button>
+              <button id="dm-next-page" type="button" class="px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-sm hover:bg-light-surface-container disabled:opacity-40">Next</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const notifBtn = document.getElementById('dm-notif-btn');
+      const notifPopover = document.getElementById('dm-notif-popover');
+      if (notifBtn && notifPopover) {
+        notifBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          notifPopover.hidden = !notifPopover.hidden;
+        });
+        document.addEventListener('click', () => { notifPopover.hidden = true; });
+      }
+
+      // Frontend-only CSV file selection & drag-and-drop
+      const dropzone = document.getElementById('dm-dropzone');
+      const fileInput = document.getElementById('dm-file-input');
+      const uploadBtn = document.getElementById('dm-upload-btn');
+      const removeBtn = document.getElementById('dm-remove-file');
+      const resetDataBtn = document.getElementById('dm-reset-data');
+      const nameEl = document.getElementById('dm-selected-name');
+      const sizeEl = document.getElementById('dm-selected-size');
+      const progLabel = document.getElementById('dm-progress-label');
+      const progBar = document.getElementById('dm-progress-bar');
+      const valStatus = document.getElementById('dm-upload-val-status');
+
+      async function handleFile(file) {
+        if (!file) return;
+        const isCsv = file.name.toLowerCase().endsWith('.csv');
+        nameEl.textContent = file.name;
+        sizeEl.textContent = 'Size: ' + (file.size / 1024).toFixed(1) + ' KB';
+        removeBtn.hidden = false;
+        if (!isCsv) {
+          progBar.style.width = '0%';
+          progLabel.textContent = '0% (Rejected)';
+          valStatus.textContent = 'Invalid format: please select a .csv file.';
+          valStatus.className = 'px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high font-body text-label-sm';
+          return;
+        }
+
+        progBar.style.width = '20%';
+        progLabel.textContent = '20% (Uploading locally)';
+        valStatus.textContent = 'Uploading CSV to the local backend for validation…';
+        valStatus.className = 'px-2 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm';
+
+        const formData = new FormData();
+        formData.append('file', file, file.name);
+        try {
+          const response = await fetch('{{ url_for("upload_dataset") }}', {
+            method: 'POST',
+            body: formData
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'CSV upload failed.');
+          progBar.style.width = '100%';
+          progLabel.textContent = '100% (Validated and saved locally)';
+          valStatus.textContent = result.message + ' ' + result.record_count + ' records validated.';
+          valStatus.className = 'px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low font-body text-label-sm';
+          window.setTimeout(() => window.location.reload(), 900);
+        } catch (error) {
+          progBar.style.width = '0%';
+          progLabel.textContent = '0% (Upload failed)';
+          valStatus.textContent = error.message || 'CSV upload failed.';
+          valStatus.className = 'px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high font-body text-label-sm';
+        }
+      }
+
+      if (uploadBtn && fileInput) {
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+        });
+      }
+      if (dropzone) {
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('border-light-primary'); });
+        dropzone.addEventListener('dragleave', () => { dropzone.classList.remove('border-light-primary'); });
+        dropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('border-light-primary');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+        });
+      }
+      if (removeBtn) {
+        removeBtn.addEventListener('click', () => {
+          if (fileInput) fileInput.value = '';
+          nameEl.textContent = 'No file selected (sample: mojave_dec21_demo.csv)';
+          sizeEl.textContent = 'Size: —';
+          removeBtn.hidden = true;
+          progBar.style.width = '0%';
+          progLabel.textContent = '0% (Idle)';
+          valStatus.textContent = 'Select a CSV to upload for local validation.';
+          valStatus.className = 'px-2 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm';
+        });
+      }
+      if (resetDataBtn) {
+        resetDataBtn.addEventListener('click', async () => {
+          resetDataBtn.disabled = true;
+          try {
+            const response = await fetch('{{ url_for("reset_dataset") }}', { method: 'POST' });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Could not restore the demo CSV.');
+            window.location.reload();
+          } catch (error) {
+            valStatus.textContent = error.message || 'Could not restore the demo CSV.';
+            valStatus.className = 'px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high font-body text-label-sm';
+            resetDataBtn.disabled = false;
+          }
+        });
+      }
+
+      // Dataset history search/filter + details
+      const dsDetails = {
+        'DS-2026-004': { file: 'mojave_dec21_demo.csv', cols: '6 / 6 schema columns present', rows: '4,320 rows (Demo Data)', val: 'Passed (0 errors, 0 warnings)', proc: 'Demo Ready (Client-side sample)', obs: 'Continuous 15-minute intervals with clean numeric ranges.' },
+        'DS-2026-003': { file: 'sonora_dec20_demo.csv', cols: '6 / 6 schema columns present', rows: '3,840 rows (Demo Data)', val: 'Warning (3 blank optional irradiance cells)', proc: 'Demo Ready (Client-side sample)', obs: 'Required columns complete; optional irradiance missing at 06:00.' },
+        'DS-2026-002': { file: 'test_malformed_sample.csv', cols: '5 / 6 schema columns present', rows: '180 rows (Demo Data)', val: 'Failed (4 invalid timestamps)', proc: 'Halted (Demo Validation)', obs: 'Rows 42–45 contain non-ISO date strings.' },
+        'DS-2026-001': { file: 'atacama_baseline_demo.csv', cols: '6 / 6 schema columns present', rows: '6,480 rows (Demo Data)', val: 'Passed (0 errors, 0 warnings)', proc: 'Demo Ready (Client-side sample)', obs: 'Reference baseline dataset for Plant C.' }
+      };
+      document.querySelectorAll('.dm-ds-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.ds;
+          const d = dsDetails[id];
+          if (!d) return;
+          document.getElementById('ds-det-id').textContent = id;
+          document.getElementById('ds-det-file').textContent = d.file;
+          document.getElementById('ds-det-cols').textContent = d.cols;
+          document.getElementById('ds-det-rows').textContent = d.rows;
+          document.getElementById('ds-det-val').textContent = d.val;
+          document.getElementById('ds-det-proc').textContent = d.proc;
+          document.getElementById('ds-det-obs').textContent = d.obs;
+        });
+      });
+
+      const dsSearch = document.getElementById('dm-ds-search');
+      const dsFilter = document.getElementById('dm-ds-filter');
+      function filterDatasets() {
+        const q = (dsSearch.value || '').trim().toLowerCase();
+        const st = dsFilter.value;
+        document.querySelectorAll('.dm-ds-row').forEach((row) => {
+          const mq = !q || row.textContent.toLowerCase().includes(q);
+          const ms = st === 'all' || row.dataset.status === st;
+          row.hidden = !(mq && ms);
+        });
+      }
+      if (dsSearch) dsSearch.addEventListener('input', filterDatasets);
+      if (dsFilter) dsFilter.addEventListener('change', filterDatasets);
+
+      // Data Preview Table Pagination + Search
+      const sampleRows = [
+        ['2026-12-21T12:00:00Z', '44.2', '614.1', '18.4', '11,299.4', '842'],
+        ['2026-12-21T12:15:00Z', '45.0', '613.8', '18.1', '11,109.8', '836'],
+        ['2026-12-21T12:30:00Z', '46.1', '612.9', '17.9', '10,970.9', '824'],
+        ['2026-12-21T12:45:00Z', '46.8', '613.2', '17.6', '10,792.3', '810'],
+        ['2026-12-21T13:00:00Z', '47.5', '612.4', '17.2', '10,533.3', '795'],
+        ['2026-12-21T13:15:00Z', '48.1', '611.8', '16.9', '10,339.4', '782'],
+        ['2026-12-21T13:30:00Z', '47.9', '612.1', '16.5', '10,099.7', '760'],
+        ['2026-12-21T13:45:00Z', '47.2', '612.6', '16.1', '9,862.9', '744']
+      ];
+      let page = 1;
+      const pageSize = 4;
+      const tbody = document.getElementById('dm-preview-tbody');
+      const prevBtn = document.getElementById('dm-prev-page');
+      const nextBtn = document.getElementById('dm-next-page');
+      const pageInfo = document.getElementById('dm-page-info');
+      const prevSearch = document.getElementById('dm-preview-search');
+
+      function renderPreview() {
+        const q = (prevSearch ? prevSearch.value : '').trim().toLowerCase();
+        const filtered = sampleRows.filter((r) => !q || r.join(' ').toLowerCase().includes(q));
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (page > totalPages) page = totalPages;
+        const slice = filtered.slice((page - 1) * pageSize, page * pageSize);
+        tbody.innerHTML = slice.map((r) => `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-gutter-md py-2 text-light-on-surface">${r[0]}</td>
+            <td class="px-gutter-md py-2 text-light-on-surface-variant">${r[1]}</td>
+            <td class="px-gutter-md py-2 text-light-on-surface-variant">${r[2]}</td>
+            <td class="px-gutter-md py-2 text-light-on-surface-variant">${r[3]}</td>
+            <td class="px-gutter-md py-2 text-light-on-surface">${r[4]}</td>
+            <td class="px-gutter-md py-2 text-light-on-surface-variant">${r[5]}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="6" class="px-gutter-md py-4 text-center font-body text-body-sm text-light-on-surface-variant">No matching demo rows.</td></tr>';
+        pageInfo.textContent = `Page ${page} of ${totalPages} (Demo Data)`;
+        prevBtn.disabled = page <= 1;
+        nextBtn.disabled = page >= totalPages;
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => { if (page > 1) { page--; renderPreview(); } });
+      if (nextBtn) nextBtn.addEventListener('click', () => { page++; renderPreview(); });
+      if (prevSearch) prevSearch.addEventListener('input', () => { page = 1; renderPreview(); });
+      renderPreview();
+    })();
+  </script>
+
+
+</body></html>
