@@ -10,7 +10,7 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
 import prediction_engine as engine  # noqa: E402
 import risk_analyser as risk  # noqa: E402
-from test_prediction import make_data  # noqa: E402
+from tests.test_prediction import make_data  # noqa: E402
 
 
 def prediction(trend="stable", **metrics):
