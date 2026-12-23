@@ -210,7 +210,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-body text-label-sm text-sidebar-text uppercase" data-design-text-token="label-sm">DEMO ENVIRONMENT</span>
           </div>
           <p class="font-body text-body-sm text-sidebar-muted" data-design-text-token="body-sm">
-            Simulated CSV dataset active. No live hardware sensors connected.
+            {{ "Fallback demonstration CSV active." if analysis.is_demo else "Uploaded CSV analysis active." }} No live hardware sensors connected.
           </p>
         </div>
       </div>
@@ -251,7 +251,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div id="st-notif-popover" hidden class="absolute right-0 mt-2 w-80 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-md z-30 flex flex-col gap-gutter-sm">
                 <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
                   <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Demo Alerts</span>
-                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">DEMO DATA</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">{{ "DEMO CSV" if analysis.is_demo else "UPLOADED CSV" }}</span>
                 </div>
                 <p class="font-body text-body-sm text-light-on-surface-variant">Demo configuration active. Changes are stored in browser memory only.</p>
               </div>

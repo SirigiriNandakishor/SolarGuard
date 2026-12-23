@@ -1,0 +1,152 @@
+<div id="maintenance-task-modal" hidden class="fixed inset-0 z-50 bg-black/50 p-gutter-md flex items-center justify-center">
+  <section role="dialog" aria-modal="true" aria-labelledby="maintenance-task-heading" class="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-xl">
+    <div class="flex items-start justify-between gap-gutter-md">
+      <div>
+        <h2 id="maintenance-task-heading" class="font-headline text-headline-md text-light-on-surface">Maintenance task</h2>
+        <p id="maintenance-task-intro" class="mt-1 font-body text-body-sm text-light-on-surface-variant"></p>
+      </div>
+      <button id="maintenance-task-close" type="button" class="px-2 py-1 rounded border border-light-outline-variant text-light-on-surface font-body text-label-sm">Close</button>
+    </div>
+
+    <form id="maintenance-task-form" class="mt-gutter-md flex flex-col gap-gutter-sm" novalidate>
+      <input id="maintenance-task-action" type="hidden">
+      <div>
+        <label for="maintenance-task-title" class="font-body text-label-sm text-light-on-surface">Task description</label>
+        <input id="maintenance-task-title" type="text" maxlength="200" required class="mt-1 w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface">
+      </div>
+      <div id="maintenance-schedule-fields" hidden>
+        <label for="maintenance-task-date" class="font-body text-label-sm text-light-on-surface">Scheduled date</label>
+        <input id="maintenance-task-date" type="date" class="mt-1 w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface">
+      </div>
+      <div id="maintenance-assign-fields" hidden>
+        <label for="maintenance-task-technician" class="font-body text-label-sm text-light-on-surface">Technician name</label>
+        <input id="maintenance-task-technician" type="text" maxlength="120" class="mt-1 w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface">
+      </div>
+      <div id="maintenance-log-fields" hidden>
+        <label for="maintenance-task-notes" class="font-body text-label-sm text-light-on-surface">Task notes</label>
+        <textarea id="maintenance-task-notes" rows="3" maxlength="1000" class="mt-1 w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface"></textarea>
+      </div>
+      <p id="maintenance-task-message" role="status" aria-live="polite" class="font-body text-body-sm text-light-on-surface-variant"></p>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" id="maintenance-task-cancel" class="px-3 py-1.5 rounded border border-light-outline-variant text-light-on-surface font-body text-label-lg">Cancel</button>
+        <button type="submit" id="maintenance-task-submit" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg">Save locally</button>
+      </div>
+    </form>
+
+    <div class="mt-gutter-lg border-t border-light-outline-variant pt-gutter-md">
+      <h3 class="font-title text-title-md text-light-on-surface">Recent locally saved tasks</h3>
+      <ul id="maintenance-task-list" class="mt-2 flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+        <li>Loading saved tasks…</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    const modal = document.getElementById('maintenance-task-modal');
+    const form = document.getElementById('maintenance-task-form');
+    if (!modal || !form) return;
+
+    const actionInput = document.getElementById('maintenance-task-action');
+    const titleInput = document.getElementById('maintenance-task-title');
+    const dateInput = document.getElementById('maintenance-task-date');
+    const technicianInput = document.getElementById('maintenance-task-technician');
+    const notesInput = document.getElementById('maintenance-task-notes');
+    const scheduleFields = document.getElementById('maintenance-schedule-fields');
+    const assignFields = document.getElementById('maintenance-assign-fields');
+    const logFields = document.getElementById('maintenance-log-fields');
+    const message = document.getElementById('maintenance-task-message');
+    const submit = document.getElementById('maintenance-task-submit');
+    const taskList = document.getElementById('maintenance-task-list');
+    const actionNames = { schedule: 'Schedule', assign: 'Assign Tech', log: 'Log Task' };
+
+    async function refreshTasks() {
+      try {
+        const response = await fetch('{{ url_for("maintenance_tasks_api") }}');
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Saved tasks could not be loaded.');
+        taskList.replaceChildren();
+        const recent = (result.tasks || []).slice(-5).reverse();
+        if (!recent.length) {
+          const item = document.createElement('li');
+          item.textContent = 'No tasks have been saved on this computer.';
+          taskList.appendChild(item);
+          return;
+        }
+        recent.forEach(function (task) {
+          const item = document.createElement('li');
+          const details = [task.scheduled_date, task.technician, task.notes]
+            .filter(Boolean).join(' · ');
+          item.textContent = actionNames[task.action] + ': ' + task.title +
+            (details ? ' — ' + details : '');
+          taskList.appendChild(item);
+        });
+      } catch (error) {
+        taskList.textContent = error.message || 'Saved tasks could not be loaded.';
+      }
+    }
+
+    document.querySelectorAll('.task-action-btn').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const action = button.dataset.taskAction;
+        actionInput.value = action;
+        titleInput.value = button.dataset.taskTitle || '';
+        dateInput.value = '';
+        technicianInput.value = '';
+        notesInput.value = '';
+        scheduleFields.hidden = action !== 'schedule';
+        assignFields.hidden = action !== 'assign';
+        logFields.hidden = action !== 'log';
+        dateInput.required = action === 'schedule';
+        technicianInput.required = action === 'assign';
+        notesInput.required = action === 'log';
+        document.getElementById('maintenance-task-heading').textContent = actionNames[action] || 'Maintenance task';
+        document.getElementById('maintenance-task-intro').textContent =
+          'Save this action to local application storage. No external service is contacted.';
+        message.textContent = '';
+        modal.hidden = false;
+        titleInput.focus();
+      });
+    });
+
+    function closeModal() {
+      modal.hidden = true;
+    }
+    document.getElementById('maintenance-task-close').addEventListener('click', closeModal);
+    document.getElementById('maintenance-task-cancel').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) closeModal();
+    });
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      submit.disabled = true;
+      message.textContent = 'Saving task locally…';
+      try {
+        const response = await fetch('{{ url_for("maintenance_tasks_api") }}', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: actionInput.value,
+            title: titleInput.value,
+            scheduled_date: dateInput.value,
+            technician: technicianInput.value,
+            notes: notesInput.value
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Task could not be saved.');
+        message.textContent = result.message;
+        await refreshTasks();
+      } catch (error) {
+        message.textContent = error.message || 'Task could not be saved.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    refreshTasks();
+  })();
+</script>

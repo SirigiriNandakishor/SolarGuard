@@ -3,6 +3,8 @@
 import json
 import os
 import tempfile
+import uuid
+from datetime import date, datetime
 from pathlib import Path
 
 from backend.data_processor import process_dataset
@@ -12,6 +14,7 @@ DEMO_DATASET_PATH = PROJECT_ROOT / "data" / "sample_data.csv"
 UPLOAD_PATH = PROJECT_ROOT / "data" / "active_upload.csv"
 UPLOAD_METADATA_PATH = PROJECT_ROOT / "data" / "active_upload.json"
 SETTINGS_PATH = Path(__file__).resolve().parent / "settings.json"
+TASKS_PATH = Path(__file__).resolve().parent / "maintenance_tasks.json"
 
 SETTING_IDS = {
     "cfg-app-name", "cfg-tz", "cfg-datefmt", "cfg-refresh", "cfg-theme",
@@ -19,6 +22,10 @@ SETTING_IDS = {
     "cfg-horizon", "cfg-sens", "cfg-hist", "cfg-pred-notif", "cfg-email",
     "cfg-storage-mode", "cfg-db-mode",
 }
+
+
+class TaskValidationError(ValueError):
+    """Raised when a locally submitted maintenance task is incomplete."""
 
 
 def active_dataset() -> tuple[Path, str, bool]:
@@ -103,7 +110,78 @@ def reset_settings() -> None:
     SETTINGS_PATH.unlink(missing_ok=True)
 
 
-def _write_json_atomically(path: Path, value: dict) -> None:
+def load_maintenance_tasks() -> list[dict]:
+    """Read maintenance tasks saved on this computer."""
+    if not TASKS_PATH.is_file():
+        return []
+    tasks = json.loads(TASKS_PATH.read_text(encoding="utf-8"))
+    if not isinstance(tasks, list) or any(not isinstance(task, dict) for task in tasks):
+        raise ValueError("Saved maintenance tasks must contain a JSON list.")
+    return tasks
+
+
+def create_maintenance_task(payload: dict) -> dict:
+    """Validate and persist one schedule, assignment, or task log entry."""
+    if not isinstance(payload, dict):
+        raise TaskValidationError("Task details must be sent as a JSON object.")
+
+    action = payload.get("action")
+    if not isinstance(action, str) or action not in {"schedule", "assign", "log"}:
+        raise TaskValidationError("Choose Schedule, Assign Tech, or Log Task.")
+
+    title = _task_text(payload, "title", "Task description", 200)
+    scheduled_date = _task_text(
+        payload, "scheduled_date", "Scheduled date", 10,
+        required=action == "schedule",
+    )
+    technician = _task_text(
+        payload, "technician", "Technician", 120,
+        required=action == "assign",
+    )
+    notes = _task_text(
+        payload, "notes", "Task notes", 1000,
+        required=action == "log",
+    )
+
+    if scheduled_date:
+        try:
+            if date.fromisoformat(scheduled_date).isoformat() != scheduled_date:
+                raise ValueError
+        except ValueError as error:
+            raise TaskValidationError(
+                "Enter a valid scheduled date in YYYY-MM-DD format."
+            ) from error
+
+    task = {
+        "task_id": uuid.uuid4().hex,
+        "action": action,
+        "title": title,
+        "scheduled_date": scheduled_date,
+        "technician": technician,
+        "notes": notes,
+        "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+    }
+    tasks = load_maintenance_tasks()
+    tasks.append(task)
+    _write_json_atomically(TASKS_PATH, tasks)
+    return task
+
+
+def _task_text(payload, field, label, maximum, required=False):
+    """Return bounded task text, rejecting missing or non-text values."""
+    value = payload.get(field, "")
+    if not isinstance(value, str):
+        raise TaskValidationError(f"{label} must be text.")
+    value = value.strip()
+    if required and not value:
+        verb = "are" if label.endswith("notes") else "is"
+        raise TaskValidationError(f"{label} {verb} required.")
+    if len(value) > maximum:
+        raise TaskValidationError(f"{label} must be {maximum} characters or fewer.")
+    return value
+
+
+def _write_json_atomically(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = None
     try:

@@ -5,3 +5,9 @@ __pycache__/
 data/active_upload.csv
 data/active_upload.json
 storage/settings.json
+storage/maintenance_tasks.json
+# Local editor settings
+.vscode/
+
+# Synthetic functional test data
+data/functional_test.csv

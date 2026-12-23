@@ -210,7 +210,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-body text-label-sm text-sidebar-text uppercase" data-design-text-token="label-sm">DEMO ENVIRONMENT</span>
           </div>
           <p class="font-body text-body-sm text-sidebar-muted" data-design-text-token="body-sm">
-            Simulated CSV dataset active. No live hardware sensors connected.
+            {{ "Fallback demonstration CSV active." if analysis.is_demo else "Uploaded CSV analysis active." }} No live hardware sensors connected.
           </p>
         </div>
       </div>
@@ -226,7 +226,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-wrap items-center gap-gutter-sm">
                 <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Data Management</h1>
                 <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">
-                  <span data-design-text-token="label-sm">Demo Data</span>
+                  <span data-design-text-token="label-sm">{{ "DEMO CSV" if analysis.is_demo else "UPLOADED CSV" }}</span>
                 </span>
               </div>
               <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Upload, validate, organise and manage solar performance datasets.</p>
@@ -251,7 +251,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div id="dm-notif-popover" hidden class="absolute right-0 mt-2 w-80 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-md z-30 flex flex-col gap-gutter-sm">
                 <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
                   <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Demo Alerts</span>
-                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">DEMO DATA</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">{{ "DEMO CSV" if analysis.is_demo else "UPLOADED CSV" }}</span>
                 </div>
                 <ul class="flex flex-col gap-2 text-body-sm">
                   <li class="flex items-start justify-between gap-2">
@@ -286,10 +286,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined text-on-solar-yellow-soft text-[20px]" aria-hidden="true">info</span>
             <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
-              <strong class="font-semibold text-light-on-surface">Frontend Demonstration Only:</strong> Example records are simulated demo data. File selection runs client-side preview checks only—no AWS S3 upload, permanent storage, or live sensor connection is active.
+              <strong class="font-semibold text-light-on-surface">Local CSV Mode:</strong> Uploads are validated and saved on this computer; the active file feeds analysis on every page. Dataset-history examples below are illustrative, not an archive of prior uploads. No AWS storage or live sensor connection is active.
             </p>
           </div>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">DEMO DATA · DEC 21, 2026</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">{{ "DEMO EXAMPLES · DEC 21, 2026" if analysis.is_demo else "ILLUSTRATIVE HISTORY BELOW" }}</span>
         </div>
 
         <!-- 1. DATASET OVERVIEW CARDS -->

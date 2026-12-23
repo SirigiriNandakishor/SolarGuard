@@ -210,7 +210,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-body text-label-sm text-sidebar-text uppercase" data-design-text-token="label-sm">DEMO ENVIRONMENT</span>
           </div>
           <p class="font-body text-body-sm text-sidebar-muted" data-design-text-token="body-sm">
-            Simulated CSV dataset active. No live hardware sensors connected.
+            {{ "Fallback demonstration CSV active." if analysis.is_demo else "Uploaded CSV analysis active." }} No live hardware sensors connected.
           </p>
         </div>
       </div>
@@ -226,7 +226,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-wrap items-center gap-gutter-sm">
                 <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Maintenance Recommendations</h1>
                 <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">
-                  <span data-design-text-token="label-sm">Demo Data</span>
+                  <span data-design-text-token="label-sm">{{ "DEMO CSV" if analysis.is_demo else "UPLOADED CSV" }}</span>
                 </span>
               </div>
               <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Actionable suggestions to improve solar panel performance and reduce potential energy losses.</p>
@@ -251,7 +251,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div id="rec-notif-popover" hidden class="absolute right-0 mt-2 w-80 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-md z-30 flex flex-col gap-gutter-sm">
                 <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
                   <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Demo Alerts</span>
-                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">DEMO DATA</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">{{ "DEMO CSV" if analysis.is_demo else "UPLOADED CSV" }}</span>
                 </div>
                 <ul class="flex flex-col gap-2 text-body-sm">
                   <li class="flex items-start justify-between gap-2">
@@ -286,13 +286,88 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined text-on-solar-yellow-soft text-[20px]" aria-hidden="true">info</span>
             <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
-              <strong class="font-semibold text-light-on-surface">Demo Data Only:</strong> Software-generated suggestions from simulated CSV readings. No solar hardware is connected, no maintenance has been performed, and efficiency gains are not guaranteed.
+              {% if analysis.is_demo %}
+                <strong class="font-semibold text-light-on-surface">Fallback Demo CSV:</strong> Recommendations below are generated from the bundled sample. No solar hardware is connected, no maintenance has been performed, and efficiency gains are not guaranteed.
+              {% else %}
+                <strong class="font-semibold text-light-on-surface">Uploaded CSV Analysis:</strong> Recommendations below are generated from the active uploaded file. They are advisory rule-based results, not confirmed faults or completed maintenance.
+              {% endif %}
             </p>
           </div>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">DEMO DATA · DEC 21, 2026</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">{{ "DEMO CSV" if analysis.is_demo else "UPLOADED CSV" }} · LOCAL ANALYSIS</span>
         </div>
 
+        <section id="priority-recommendations" aria-labelledby="rec-cards-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div>
+              <h2 id="rec-cards-heading" class="font-headline text-headline-md text-light-on-surface">Current CSV Recommendations</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Generated from {{ analysis.source_name }} using the active local analysis.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <label for="rec-search-input" class="sr-only">Search recommendations</label>
+              <input id="rec-search-input" type="search" placeholder="Search recommendations..." class="rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm px-3 py-1.5 w-60 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <div class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-lowest p-0.5" role="group" aria-label="Filter recommendations by priority">
+                <button type="button" data-pfilter="all" class="rec-pfilter px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary font-body text-label-sm">All ({{ analysis.recommendations|length }})</button>
+                <button type="button" data-pfilter="high" class="rec-pfilter px-2.5 py-1 rounded-sm text-light-on-surface-variant font-body text-label-sm">High ({{ analysis.recommendations|selectattr("priority", "equalto", "High")|list|length }})</button>
+                <button type="button" data-pfilter="medium" class="rec-pfilter px-2.5 py-1 rounded-sm text-light-on-surface-variant font-body text-label-sm">Medium ({{ analysis.recommendations|selectattr("priority", "equalto", "Medium")|list|length }})</button>
+                <button type="button" data-pfilter="low" class="rec-pfilter px-2.5 py-1 rounded-sm text-light-on-surface-variant font-body text-label-sm">Low ({{ analysis.recommendations|selectattr("priority", "equalto", "Low")|list|length }})</button>
+              </div>
+            </div>
+          </div>
+
+          {% if analysis.validation.is_valid %}
+            <div id="rec-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+              {% for item in analysis.recommendations %}
+                {% if item.priority == "High" %}
+                  {% set badge_classes = "bg-risk-high-bg text-risk-high" %}
+                {% elif item.priority == "Medium" %}
+                  {% set badge_classes = "bg-risk-medium-bg text-risk-medium" %}
+                {% else %}
+                  {% set badge_classes = "bg-risk-low-bg text-risk-low" %}
+                {% endif %}
+                <article class="rec-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm" data-priority="{{ item.priority|lower }}" data-search="{{ item.title|lower }} {{ item.related_component|lower }} {{ item.reason|lower }}">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div class="flex flex-col gap-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-full {{ badge_classes }} font-body text-label-sm">{{ item.priority }} Priority</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ item.related_component|title }}</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ item.recommendation_id }}</span>
+                      </div>
+                      <h3 class="font-title text-title-md text-light-on-surface">{{ item.title }}</h3>
+                    </div>
+                    <button type="button" class="rec-expand-btn shrink-0 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-sm" aria-expanded="false">Details</button>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">{{ item.description }}</p>
+                  <div class="rec-details-panel border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-2" hidden>
+                    <p class="font-body text-body-sm text-light-on-surface-variant"><strong class="font-semibold text-light-on-surface">Analysis reason:</strong> {{ item.reason }}</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant"><strong class="font-semibold text-light-on-surface">Suggested action:</strong> {{ item.suggested_action }}</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant"><strong class="font-semibold text-light-on-surface">Expected benefit:</strong> {{ item.expected_benefit }}</p>
+                    <p class="font-body text-label-sm text-light-on-surface-variant">Advisory only. Review results before any field work.</p>
+                  </div>
+                </article>
+              {% else %}
+                <p class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">No recommendations were generated for this CSV.</p>
+              {% endfor %}
+            </div>
+            <p id="rec-empty-state" hidden class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">
+              No current recommendations match your priority filter or search.
+            </p>
+          {% else %}
+            <div class="rounded-md bg-risk-high-bg border border-risk-high p-gutter-md">
+              <p class="font-body text-body-md text-risk-high">Recommendations are unavailable because this CSV did not pass validation.</p>
+              <a href="{{ url_for('data_management') }}" class="font-body text-label-lg text-light-primary underline">Review the CSV in Data Management</a>
+            </div>
+          {% endif %}
+        </section>
+
+        <section aria-labelledby="rec-history-current-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg">
+          <h2 id="rec-history-current-heading" class="font-headline text-headline-md text-light-on-surface">Recommendation History</h2>
+          <p class="mt-2 font-body text-body-sm text-light-on-surface-variant">Historical maintenance records are not persisted in local mode. The recommendations above are recalculated from the current CSV each time it is opened.</p>
+        </section>
+
         <!-- 1. RECOMMENDATION SUMMARY CARDS -->
+        {% if analysis.is_demo and not analysis.validation.is_valid %}
         <section aria-labelledby="rec-summary-heading" class="flex flex-col gap-gutter-md">
           <div class="flex items-center justify-between">
             <h2 id="rec-summary-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Recommendation Summary</h2>
@@ -345,6 +420,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
           </div>
         </section>
+        {% endif %}
 
         <!-- 2. RECOMMENDED ACTION WORKFLOW (Horizontal Timeline on Desktop) -->
         <section aria-labelledby="workflow-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
@@ -407,7 +483,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
 
         <!-- 3. PRIORITY RECOMMENDATIONS (Filterable + Searchable + Expandable Details Panel) -->
-        <section id="priority-recommendations" aria-labelledby="rec-cards-heading" class="flex flex-col gap-gutter-md">
+        {% if analysis.is_demo and not analysis.validation.is_valid %}
+        <section id="demo-priority-recommendations" aria-labelledby="demo-rec-cards-heading" class="flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
             <div>
               <h2 id="rec-cards-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Priority Recommendations</h2>
@@ -755,8 +832,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             No demo recommendations match your current filter or search query.
           </p>
         </section>
+        {% endif %}
 
         <!-- 4. RECOMMENDATION HISTORY TABLE -->
+        {% if analysis.is_demo and not analysis.validation.is_valid %}
         <section aria-labelledby="rec-history-heading" class="card-enter bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-center justify-between gap-gutter-md">
             <div>
@@ -846,6 +925,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </table>
           </div>
         </section>
+        {% endif %}
 
       </main>
     </div>

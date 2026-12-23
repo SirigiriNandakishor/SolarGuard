@@ -243,7 +243,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-body text-label-sm text-sidebar-text uppercase" data-design-text-token="label-sm">DEMO ENVIRONMENT</span>
           </div>
           <p class="font-body text-body-sm text-sidebar-muted" data-design-text-token="body-sm">
-            Simulated CSV dataset active. No live hardware sensors connected.
+            {{ "Fallback demonstration CSV active." if analysis.is_demo else "Uploaded CSV analysis active." }} No live hardware sensors connected.
           </p>
         </div>
       </div>
@@ -259,7 +259,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-wrap items-center gap-gutter-sm">
                 <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Solar Overview</h1>
                 <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-solar-yellow-soft text-on-solar-yellow-soft font-body text-label-sm">
-                  <span data-design-text-token="label-sm">DEMO DATA</span>
+                  <span data-design-text-token="label-sm">{{ "DEMO CSV" if analysis.is_demo else "UPLOADED CSV" }}</span>
                 </span>
               </div>
               <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums text-balance" data-design-text-token="body-sm">Monday, Dec 21, 2026 · Last CSV batch processed 20:42 UTC</p>
@@ -286,7 +286,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div id="notif-popover" hidden class="absolute right-0 mt-2 w-80 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-md z-30 flex flex-col gap-gutter-sm">
                 <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
                   <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Demo Alerts</span>
-                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">DEMO DATA</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">{{ "DEMO CSV" if analysis.is_demo else "UPLOADED CSV" }}</span>
                 </div>
                 <ul id="notif-list" class="flex flex-col gap-2 text-body-sm">
                   <li class="flex items-start justify-between gap-2">
@@ -728,71 +728,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </header>
 
             <div class="flex flex-col gap-gutter-sm">
-              <!-- Recommendation 1 (Expandable) -->
-              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md hover:border-light-outline transition-colors duration-state-change flex flex-col gap-2">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-                  <div class="flex flex-col gap-1">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-risk-high-bg text-risk-high font-body text-label-sm" data-design-text-token="label-sm">High Priority</span>
-                      <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Schedule String B3 Panel Cleaning</h3>
+              {% if analysis.validation.is_valid %}
+                {% for item in analysis.recommendations %}
+                  <article class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-2">
+                    <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                      <div class="flex flex-col gap-1">
+                        <span class="font-body text-label-sm text-light-on-surface-variant">{{ item.priority }} Priority · {{ item.related_component|title }}</span>
+                        <h3 class="font-title text-title-md text-light-on-surface">{{ item.title }}</h3>
+                        <p class="font-body text-body-sm text-light-on-surface-variant">{{ item.description }}</p>
+                      </div>
+                      <div class="flex flex-wrap gap-2">
+                        <button type="button" class="task-action-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-body text-label-sm" data-task-action="schedule" data-task-title="{{ item.title }}">Schedule</button>
+                        <button type="button" class="task-action-btn px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm" data-task-action="assign" data-task-title="{{ item.title }}">Assign Tech</button>
+                        <button type="button" class="task-action-btn px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm" data-task-action="log" data-task-title="{{ item.title }}">Log Task</button>
+                      </div>
                     </div>
-                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Reason: Recover projected 6.4% efficiency loss before peak irradiance days.</p>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" class="expand-toggle-btn px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-label-sm text-light-on-surface" aria-expanded="false">Details</button>
-                    <button type="button" class="px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-sidebar-surface transition-colors duration-state-change">
-                      <span data-design-text-token="label-lg">Schedule</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="expand-panel hidden border-t border-light-outline-variant pt-2 text-body-sm text-light-on-surface-variant">
-                  Recommended crew: 2 technicians · Dry-brush cleaning window: 06:30–08:30 AM · Est. duration: 90 mins.
-                </div>
-              </article>
-
-              <!-- Recommendation 2 (Expandable) -->
-              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md hover:border-light-outline transition-colors duration-state-change flex flex-col gap-2">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-                  <div class="flex flex-col gap-1">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-risk-medium-bg text-risk-medium font-body text-label-sm" data-design-text-token="label-sm">Medium Priority</span>
-                      <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Inspect Inverter 02 Cooling Louvers</h3>
-                    </div>
-                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Reason: Prevent thermal derating during afternoon ambient peaks.</p>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" class="expand-toggle-btn px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-label-sm text-light-on-surface" aria-expanded="false">Details</button>
-                    <button type="button" class="px-gutter-md py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
-                      <span data-design-text-token="label-lg">Assign Tech</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="expand-panel hidden border-t border-light-outline-variant pt-2 text-body-sm text-light-on-surface-variant">
-                  Check intake mesh filter for desert dust and verify fan RPM telemetry on next CSV export.
-                </div>
-              </article>
-
-              <!-- Recommendation 3 (Expandable) -->
-              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md hover:border-light-outline transition-colors duration-state-change flex flex-col gap-2">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-                  <div class="flex flex-col gap-1">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-risk-low-bg text-risk-low font-body text-label-sm" data-design-text-token="label-sm">Low Priority</span>
-                      <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Trim East Perimeter Vegetation</h3>
-                    </div>
-                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Reason: Eliminate 45-minute morning shading on Array C.</p>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" class="expand-toggle-btn px-2 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-label-sm text-light-on-surface" aria-expanded="false">Details</button>
-                    <button type="button" class="px-gutter-md py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
-                      <span data-design-text-token="label-lg">Log Task</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="expand-panel hidden border-t border-light-outline-variant pt-2 text-body-sm text-light-on-surface-variant">
-                  Routine groundskeeping item; schedule during next monthly site visit.
-                </div>
-              </article>
+                  </article>
+                {% else %}
+                  <p class="font-body text-body-sm text-light-on-surface-variant">No recommendations are available for this CSV.</p>
+                {% endfor %}
+              {% else %}
+                <p class="font-body text-body-sm text-risk-high">Recommendations are unavailable because the active CSV did not pass validation.</p>
+              {% endif %}
             </div>
           </section>
         </div>
@@ -867,15 +824,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between gap-gutter-sm">
                 <span class="font-body text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Active Dataset</span>
-                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">mojave_ridge_demo_2026_12.csv</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">{{ analysis.source_name }}</span>
               </div>
               <div class="flex items-center justify-between gap-gutter-sm">
                 <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Records &amp; Cadence</span>
-                <span class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">14,820 rows · 15-min intervals</span>
+                <span class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">{{ analysis.validation.record_count }} records · local CSV</span>
               </div>
               <div class="flex items-center justify-between gap-gutter-sm">
                 <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Last Processing Status</span>
-                <span class="font-body text-body-sm text-risk-low tabular-nums" data-design-text-token="body-sm">Completed Dec 21, 20:42 UTC (0 gaps)</span>
+                <span class="font-body text-body-sm text-risk-low tabular-nums" data-design-text-token="body-sm">{{ "Fallback sample active" if analysis.is_demo else "Uploaded file validated" }}</span>
               </div>
             </div>
           </section>
@@ -884,6 +841,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </main>
     </div>
   </div>
+
+  {% include "_maintenance_tasks.html" %}
 
   <script>
     (function () {
@@ -1115,14 +1074,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      // 8. CSV Upload Demo Handler
+      // 8. Upload a CSV to the local analysis pipeline
       const csvInput = document.getElementById('csv-upload-input');
       const uploadText = document.getElementById('upload-status-text');
       if (csvInput && uploadText) {
-        csvInput.addEventListener('change', function (e) {
+        csvInput.addEventListener('change', async function (e) {
           const file = e.target.files && e.target.files[0];
           if (file) {
-            uploadText.textContent = 'Selected demo file: ' + file.name + ' (ready to process)';
+            if (!file.name.toLowerCase().endsWith('.csv')) {
+              uploadText.textContent = 'Choose a .csv file to upload.';
+              return;
+            }
+            uploadText.textContent = 'Validating and saving ' + file.name + ' locally…';
+            const formData = new FormData();
+            formData.append('file', file, file.name);
+            try {
+              const response = await fetch('{{ url_for("upload_dataset") }}', {
+                method: 'POST',
+                body: formData
+              });
+              const result = await response.json();
+              if (!response.ok) throw new Error(result.error || 'CSV upload failed.');
+              uploadText.textContent = result.message + ' ' + result.record_count + ' records validated.';
+              window.setTimeout(function () { window.location.reload(); }, 900);
+            } catch (error) {
+              uploadText.textContent = error.message || 'CSV upload failed.';
+            }
           }
         });
       }

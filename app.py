@@ -108,6 +108,32 @@ def reset_dataset():
     return jsonify({"success": True, "message": "The demonstration CSV is active."})
 
 
+@app.route("/api/tasks", methods=["GET", "POST"])
+def maintenance_tasks_api():
+    if request.method == "GET":
+        try:
+            return jsonify({"tasks": local_storage.load_maintenance_tasks()})
+        except (OSError, ValueError):
+            app.logger.exception("Unable to read locally saved maintenance tasks")
+            return jsonify({"error": "Saved maintenance tasks could not be read."}), 500
+
+    try:
+        task = local_storage.create_maintenance_task(request.get_json(silent=True))
+    except local_storage.TaskValidationError as error:
+        return jsonify({"success": False, "error": str(error)}), 400
+    except (OSError, ValueError):
+        app.logger.exception("Unable to save a local maintenance task")
+        return jsonify({
+            "success": False,
+            "error": "The maintenance task could not be saved locally.",
+        }), 500
+    return jsonify({
+        "success": True,
+        "message": "Maintenance task saved locally.",
+        "task": task,
+    }), 201
+
+
 @app.route("/api/settings", methods=["GET", "POST", "DELETE"])
 def settings_api():
     if request.method == "GET":

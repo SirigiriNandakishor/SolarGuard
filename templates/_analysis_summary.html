@@ -11,6 +11,12 @@
     </span>
   </div>
 
+  <p class="font-body text-body-sm text-light-on-surface-variant">
+    This analysis uses the active {{ "fallback demonstration CSV" if analysis.is_demo else "uploaded CSV" }}.
+    Any separate chart or example marked Demo or Illustrative is simulated and is not derived from this file.
+    Forecasts are baseline estimates, risk is a rule-based score rather than a probability, and no live sensors or AWS services are connected.
+  </p>
+
   {% if analysis.validation.is_valid %}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
       <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm">
@@ -38,7 +44,7 @@
     </div>
 
     <p class="font-body text-body-sm text-light-on-surface-variant">
-      {{ analysis.prediction.method }}. This baseline is not validated, does not account for future weather, and is not a confirmed fault diagnosis. No live sensors or AWS services are connected.
+      {{ analysis.prediction.method }}. This baseline is not validated, does not account for future weather, and is not a confirmed fault diagnosis.
     </p>
 
     {% if analysis.prediction.warnings or analysis.validation.warnings %}

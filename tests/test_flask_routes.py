@@ -40,6 +40,16 @@ class FlaskPageRouteTests(unittest.TestCase):
 
     def setUp(self):
         self.client = app.test_client()
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        patchers = [
+            patch.object(local_storage, "UPLOAD_PATH", Path(folder.name) / "active.csv"),
+            patch.object(local_storage, "UPLOAD_METADATA_PATH",
+                         Path(folder.name) / "active.json"),
+        ]
+        for patcher in patchers:
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
     def assert_rendered_page_is_wired(self, path, expected_title):
         response = self.client.get(path)
@@ -82,6 +92,22 @@ class FlaskPageRouteTests(unittest.TestCase):
                 html = self.assert_rendered_page_is_wired(path, expected_title)
                 self.assertIn('href="/"', html)
                 self.assertIn('href="/performance"', html)
+
+    def test_diagnostics_recommendations_link_opens_recommendations_route(self):
+        response = self.client.get("/risk-analysis")
+        self.assertEqual(response.status_code, 200)
+        parser = PageReferences()
+        parser.feed(response.get_data(as_text=True))
+        self.assertIn(("/recommendations", False), parser.links)
+
+    def test_dashboard_and_predictions_render_all_local_task_actions(self):
+        for path in ("/", "/predictions"):
+            with self.subTest(path=path):
+                html = self.client.get(path).get_data(as_text=True)
+                for action in ("schedule", "assign", "log"):
+                    self.assertIn(f'data-task-action="{action}"', html)
+                self.assertIn('id="maintenance-task-form"', html)
+                self.assertIn('id="maintenance-task-list"', html)
 
     def test_performance_interaction_hooks_are_rendered(self):
         html = self.client.get("/performance").get_data(as_text=True)
@@ -129,10 +155,87 @@ class FlaskPageRouteTests(unittest.TestCase):
                 analysis = self.client.get("/api/analysis").json
                 self.assertFalse(analysis["is_demo"])
                 self.assertEqual(analysis["source_name"], "plant-readings.csv")
+                for path in self.PAGES:
+                    with self.subTest(uploaded_source_page=path):
+                        page = self.client.get(path).get_data(as_text=True)
+                        self.assertIn("plant-readings.csv", page)
+                        self.assertIn("UPLOADED CSV", page)
+                        self.assertNotIn("Simulated CSV dataset active", page)
 
                 reset = self.client.post("/data/reset")
                 self.assertEqual(reset.status_code, 200)
                 self.assertTrue(local_storage.active_dataset()[2])
+
+    def test_recommendations_follow_each_uploaded_csv(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with patch.object(local_storage, "UPLOAD_PATH",
+                              Path(folder) / "active.csv"), \
+                    patch.object(local_storage, "UPLOAD_METADATA_PATH",
+                                 Path(folder) / "active.json"):
+                declining = "timestamp,temperature,voltage,current,power,irradiance\n"
+                stable = "timestamp,temperature,voltage,current,power,irradiance\n"
+                for day, power in enumerate([1200, 1000, 800, 600, 400, 200, 100], 1):
+                    stamp = f"2026-12-{day:02d}T12:00:00Z"
+                    declining += f"{stamp},32,220,5.2,{power},800\n"
+                    stable += f"{stamp},32,220,5.2,1000,800\n"
+
+                first_upload = self.client.post(
+                    "/data/upload",
+                    data={"file": (BytesIO(declining.encode()), "declining.csv")},
+                    content_type="multipart/form-data",
+                )
+                self.assertEqual(first_upload.status_code, 200, first_upload.json)
+                first_analysis = self.client.get("/api/analysis").json
+                first_page = self.client.get("/recommendations").get_data(as_text=True)
+                self.assertFalse(first_analysis["is_demo"])
+                self.assertIn(
+                    'class="rec-details-panel border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-2" hidden>',
+                    first_page,
+                )
+                self.assertTrue(any(
+                    item["recommendation_id"] == "REC-POWER"
+                    for item in first_analysis["recommendations"]
+                ))
+                for item in first_analysis["recommendations"]:
+                    self.assertIn(item["title"], first_page)
+                self.assertIn("UPLOADED CSV", first_page)
+                self.assertNotIn(
+                    "Investigate possible inverter performance deviation",
+                    first_page,
+                )
+
+                second_upload = self.client.post(
+                    "/data/upload",
+                    data={"file": (BytesIO(stable.encode()), "stable.csv")},
+                    content_type="multipart/form-data",
+                )
+                self.assertEqual(second_upload.status_code, 200, second_upload.json)
+                second_analysis = self.client.get("/api/analysis").json
+                second_page = self.client.get("/recommendations").get_data(as_text=True)
+                self.assertEqual(second_analysis["source_name"], "stable.csv")
+                self.assertNotEqual(
+                    first_analysis["recommendations"],
+                    second_analysis["recommendations"],
+                )
+                for item in second_analysis["recommendations"]:
+                    self.assertIn(item["title"], second_page)
+
+    def test_invalid_active_csv_shows_recommendations_validation_state(self):
+        with tempfile.TemporaryDirectory() as folder:
+            active_csv = Path(folder) / "active.csv"
+            active_csv.write_text("wrong,columns\n1,2\n", encoding="utf-8")
+            with patch.object(local_storage, "UPLOAD_PATH", active_csv), \
+                    patch.object(local_storage, "UPLOAD_METADATA_PATH",
+                                 Path(folder) / "active.json"):
+                response = self.client.get("/recommendations")
+                self.assertEqual(response.status_code, 200)
+                html = response.get_data(as_text=True)
+                self.assertIn("Recommendations are unavailable", html)
+                self.assertIn('href="/data-management"', html)
+                self.assertNotIn(
+                    "Investigate possible inverter performance deviation",
+                    html,
+                )
 
     def test_invalid_upload_does_not_replace_active_dataset(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -166,6 +269,70 @@ class FlaskPageRouteTests(unittest.TestCase):
                 reset = self.client.delete("/api/settings")
                 self.assertEqual(reset.status_code, 200)
                 self.assertEqual(self.client.get("/api/settings").json, {})
+
+    def test_maintenance_actions_are_validated_and_persisted_locally(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with patch.object(local_storage, "TASKS_PATH",
+                              Path(folder) / "maintenance_tasks.json"):
+                missing_schedule = self.client.post(
+                    "/api/tasks",
+                    json={"action": "schedule", "title": "Inspect panel"},
+                )
+                self.assertEqual(missing_schedule.status_code, 400)
+                self.assertIn("Scheduled date is required", missing_schedule.json["error"])
+                for payload, expected_error in [
+                    (
+                        {"action": "assign", "title": "Review voltage trend"},
+                        "Technician is required",
+                    ),
+                    (
+                        {"action": "log", "title": "CSV review"},
+                        "Task notes are required",
+                    ),
+                    (
+                        {"action": "schedule", "title": "Inspect panel",
+                         "scheduled_date": "not-a-date"},
+                        "YYYY-MM-DD",
+                    ),
+                ]:
+                    with self.subTest(invalid_task=payload):
+                        response = self.client.post("/api/tasks", json=payload)
+                        self.assertEqual(response.status_code, 400)
+                        self.assertIn(expected_error, response.json["error"])
+
+                actions = [
+                    {
+                        "action": "schedule",
+                        "title": "Inspect panel",
+                        "scheduled_date": "2026-12-25",
+                    },
+                    {
+                        "action": "assign",
+                        "title": "Review voltage trend",
+                        "technician": "Alex",
+                    },
+                    {
+                        "action": "log",
+                        "title": "CSV review",
+                        "notes": "Reviewed locally for the demonstration.",
+                    },
+                ]
+                for action in actions:
+                    with self.subTest(action=action["action"]):
+                        response = self.client.post("/api/tasks", json=action)
+                        self.assertEqual(response.status_code, 201, response.json)
+                        self.assertTrue(response.json["success"])
+
+                tasks = self.client.get("/api/tasks")
+                self.assertEqual(tasks.status_code, 200)
+                self.assertEqual(
+                    [task["action"] for task in tasks.json["tasks"]],
+                    ["schedule", "assign", "log"],
+                )
+                self.assertEqual(
+                    tasks.json["tasks"][1]["technician"],
+                    "Alex",
+                )
 
 
 if __name__ == "__main__":
