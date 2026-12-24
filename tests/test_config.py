@@ -32,6 +32,19 @@ class FlaskConfigurationTests(unittest.TestCase):
         }, clear=True):
             settings = load_config()
         self.assertTrue(settings["AUTH_CONFIGURED"])
+        self.assertFalse(settings["SESSION_COOKIE_SECURE"])
+
+    def test_aws_mode_can_explicitly_enable_secure_session_cookies(self):
+        with patch.dict(os.environ, {
+            "SOLARGUARD_MODE": "aws",
+            "SECRET_KEY": "test-key-not-used-in-production-1234567890",
+            "SOLARGUARD_AUTH_USERNAME": "operator",
+            "SOLARGUARD_PASSWORD_HASH": "pbkdf2:sha256:example",
+            "SOLARGUARD_S3_BUCKET": "solarguard-test-bucket",
+            "SOLARGUARD_DYNAMODB_TABLE": "SolarGuardTestRecords",
+            "SOLARGUARD_COOKIE_SECURE": "true",
+        }, clear=True):
+            settings = load_config()
         self.assertTrue(settings["SESSION_COOKIE_SECURE"])
 
     def test_username_and_hash_must_be_configured_together(self):
